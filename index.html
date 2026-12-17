@@ -1,572 +1,216 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>땡겨라! 병정단 · OMIL LAB</title>
-<meta name="description" content="레버를 당기면 병정이 모입니다. 서로 다른 병정을 합치고, 친구와 함께 전선을 지키는 협동 디펜스 게임. OMIL LAB의 첫 게임입니다.">
-<meta property="og:title" content="땡겨라! 병정단">
-<meta property="og:description" content="레버를 당기면 병정이 모입니다. Google Play · App Store 출시 준비 중.">
-<meta property="og:image" content="assets/reg_w.jpg">
-<meta name="claude:viewport-fit-sides" content="cover">
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>무림지존 키우기 · OMIL LAB</title>
+<meta name="description" content="보기만 해도 시원한 검풍으로 적을 쓸어버린다. 한 손으로 즐기는 무협 방치형 RPG.">
+<meta name="theme-color" content="#f1f2ea">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OMIL LAB">
+<meta property="og:title" content="무림지존 키우기">
+<meta property="og:description" content="보기만 해도 시원한 검풍으로 적을 쓸어버린다. 한 손으로 즐기는 무협 방치형 RPG.">
+<meta property="og:image" content="https://omillab.com/assets/murim/og.jpg">
+<meta property="og:url" content="https://omillab.com/">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.png">
+<link rel="preload" as="image" href="assets/murim/hero.webp" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=Noto+Sans+KR:wght@400;500;700&display=swap">
-<style>
-/* 레이아웃: 화면에 고정된 한 장의 무대 위로 스크롤이 필름처럼 장면을 넘긴다. 장면 하나에 큰 문장 하나. */
-:root{
-  --night:#141110;--walnut:#2a1f18;--brass:#d6a64f;--brass-deep:#9b7230;--bone:#efe7d8;--bone-2:#e3d9c6;--ink:#1d1815;--muted:#b9ad9b;--red:#a93a2c;--navy:#16233a;
-  --font:"Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",sans-serif;
-  --display:"Do Hyeon","Noto Sans KR","Malgun Gothic",sans-serif;
-  --gutter-l:max(20px,env(safe-area-inset-left,0px));--gutter-r:max(20px,env(safe-area-inset-right,0px));
-  color-scheme:dark;
-}
-*{box-sizing:border-box}
-html{background:var(--night)}
-body{margin:0;background:var(--night);color:var(--bone);font:400 16px/1.6 var(--font);font-synthesis:none;word-break:keep-all;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-a{color:inherit}
-img{display:block;max-width:none}
-h1,h2,h3,p{margin:0}
-button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
-:focus-visible{outline:2px solid var(--brass);outline-offset:3px;border-radius:4px}
-
-/* 머리글 */
-.top{position:fixed;inset:0 0 auto;z-index:30;display:flex;align-items:center;gap:14px;padding:calc(14px + env(safe-area-inset-top,0px)) var(--gutter-r) 14px var(--gutter-l);mix-blend-mode:normal}
-.brand{font-weight:700;letter-spacing:.14em;font-size:15px;text-decoration:none;margin-right:auto;color:var(--bone)}
-.brand span{color:var(--brass)}
-.on-light .brand{color:var(--ink)}.on-light .brand span{color:var(--brass-deep)}
-.on-light .top .chip{color:var(--ink);background:rgba(239,231,216,.7);border-color:rgba(29,24,21,.25)}
-.top .chip{font-size:13px;font-weight:700;padding:8px 13px;border-radius:999px;background:rgba(20,17,16,.55);backdrop-filter:blur(8px);color:var(--bone);text-decoration:none;border:1px solid rgba(239,231,216,.2);min-height:38px;display:inline-flex;align-items:center;gap:6px}
-.past .top{background:rgba(20,17,16,.92);backdrop-filter:blur(8px)}
-.past #skip{display:none}
-
-/* 무대 */
-#film{position:relative;height:1300vh;height:1300svh}
-#stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--night);isolation:isolate}
-.scene{position:absolute;inset:0;overflow:hidden;visibility:hidden;will-change:opacity,transform}
-.frame{position:absolute;will-change:transform}
-.frame img,.frame picture{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.shade{position:absolute;inset:0;pointer-events:none}
-
-/* 레버 */
-#lever{position:absolute;left:var(--sx);top:var(--sy);width:var(--lh);height:var(--lh);margin-left:calc(var(--lh)*-.4995);margin-top:calc(var(--lh)*-.856);transform-origin:49.95% 85.6%;will-change:transform;pointer-events:none;filter:drop-shadow(10px 14px 10px rgba(0,0,0,.45))}
-#lever img{width:100%;height:100%}
-#grip{position:absolute;left:50%;top:15%;width:clamp(72px,14vmin,120px);height:clamp(72px,14vmin,120px);transform:translate(-50%,-50%);border-radius:50%;pointer-events:auto;touch-action:none;cursor:grab}
-#grip:active{cursor:grabbing}
-#grip::after{content:"";position:absolute;inset:18%;border-radius:50%;border:1.5px solid rgba(214,166,79,.9);animation:ping 2.2s ease-out infinite}
-.pulled #grip::after{display:none}
-@keyframes ping{0%{transform:scale(.7);opacity:.9}70%,100%{transform:scale(1.5);opacity:0}}
-
-/* 태엽 터널 */
-#tunnel{background:#07060a}
-.ring{position:absolute;left:50%;top:50%;width:150vmax;height:150vmax;margin:-75vmax 0 0 -75vmax;border-radius:50%;background:url(assets/gears.jpg) center/cover;will-change:transform,opacity;-webkit-mask-image:radial-gradient(circle,#000 42%,transparent 70%);mask-image:radial-gradient(circle,#000 42%,transparent 70%)}
-#flash{position:absolute;inset:0;background:radial-gradient(circle,#fff3d0 0%,#e9b562 45%,rgba(233,181,98,0) 75%);opacity:0;pointer-events:none;z-index:12;will-change:opacity}
-
-/* 조합 */
-#merge{background:var(--bone);color:var(--ink);will-change:clip-path}
-.fig{position:absolute;left:50%;top:64%;width:min(62vmin,620px);margin-left:calc(min(62vmin,620px)/-2);margin-top:calc(min(62vmin,620px)/-2);will-change:transform,opacity;filter:drop-shadow(0 22px 18px rgba(60,40,20,.28))}
-.fig img{width:100%}
-.burst{position:absolute;left:50%;top:64%;width:min(80vmin,800px);height:min(80vmin,800px);margin:calc(min(80vmin,800px)/-2) 0 0 calc(min(80vmin,800px)/-2);border-radius:50%;border:clamp(6px,1.4vmin,14px) solid var(--brass);opacity:0;will-change:transform,opacity}
-#rays{position:absolute;left:50%;top:64%;width:190vmax;height:190vmax;margin:-95vmax 0 0 -95vmax;border-radius:50%;background:repeating-conic-gradient(rgba(214,166,79,.34) 0 4deg,rgba(214,166,79,0) 4deg 27deg);-webkit-mask-image:radial-gradient(circle,#000 6%,transparent 42%);mask-image:radial-gradient(circle,#000 6%,transparent 42%);opacity:0;will-change:transform,opacity}
-#mFlash{position:absolute;inset:0;background:radial-gradient(circle at 50% 64%,#fff 0%,#fff3d0 30%,#e9b562 70%,#9b7230 100%);opacity:0;z-index:3;pointer-events:none}
-#mFx{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
-.seq,.fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-#defFlash{position:absolute;inset:0;z-index:2;background:radial-gradient(circle at 44% 40%,rgba(255,240,200,.95),rgba(255,170,70,.55) 42%,rgba(40,20,10,0) 80%);opacity:0;pointer-events:none}
-.top #snd.nudge{border-color:var(--brass);color:var(--brass);animation:nudge 1.8s ease-in-out infinite}
-@keyframes nudge{50%{box-shadow:0 0 0 5px rgba(214,166,79,.28)}}
-#formula{position:absolute;left:0;right:0;bottom:calc(3.5vh + env(safe-area-inset-bottom,0px));text-align:center;font-weight:700;font-size:clamp(14px,1.7vw,18px);color:#5c4c3a;padding:0 20px}
-#formula b{color:var(--red)}
-
-/* 신화 */
-#tag{position:absolute;right:5vw;bottom:calc(10% + env(safe-area-inset-bottom,0px));font-size:13px;font-weight:700;letter-spacing:.04em;color:var(--brass);opacity:0;text-align:right;width:min(50vmin,540px)}
-
-/* 문구 */
-.cap{position:absolute;z-index:8;left:var(--gutter-l);right:var(--gutter-r);opacity:0;visibility:hidden;will-change:opacity,transform;pointer-events:none}
-.cap h2,.cap h1.big{font-family:var(--display);font-weight:400;font-size:clamp(46px,6.6vw,100px);line-height:1.1;letter-spacing:-.01em;text-wrap:balance}
-.cap p{font-size:clamp(15px,1.9vw,22px);font-weight:500;margin-top:clamp(10px,1.6vw,20px);max-width:32em;color:rgba(239,231,216,.86)}
-.eyebrow{font-size:clamp(13px,1.3vw,16px);font-weight:700;letter-spacing:.02em;color:var(--brass);margin-bottom:clamp(8px,1.2vw,16px)}
-.lift{text-shadow:0 2px 28px rgba(0,0,0,.55)}
-.c-top{top:calc(11vh + env(safe-area-inset-top,0px))}
-.c-mid{top:50%;text-align:center}
-.c-mid p{margin-left:auto;margin-right:auto}
-.c-center{text-align:center}.c-center p{margin-left:auto;margin-right:auto}
-#capTunnel h2{display:flex;flex-wrap:wrap;gap:0 .3em;justify-content:center}
-#capTunnel h2 span{display:inline-block;will-change:transform}
-#capMerge h2{color:var(--ink)}#capMerge p{color:#54473a}
-
-/* 마지막 장면 */
-#capEnd{pointer-events:none}
-#capEnd.live{pointer-events:auto}
-.cta{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:52px;padding:0 24px;border-radius:12px;font-weight:700;font-size:16px;text-decoration:none;transition:transform .16s cubic-bezier(.3,1.6,.5,1),filter .2s,background .2s}
-.cta.main{background:var(--brass);color:#1b130a;box-shadow:0 3px 0 var(--brass-deep)}
-.cta.ghost{border:1.5px solid rgba(239,231,216,.55);color:var(--bone)}
-.cta:hover{transform:translateY(-2px) rotate(-.6deg);filter:brightness(1.07)}
-.cta:active{transform:translateY(2px);box-shadow:none}
-.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:clamp(16px,2.4vw,28px)}
-.sns{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:18px}.sns b{font-size:13px;font-weight:700;color:var(--muted);margin-right:4px}.sns a{width:44px;height:44px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;border:1.5px solid rgba(239,231,216,.35);color:var(--bone);transition:transform .16s cubic-bezier(.3,1.6,.5,1),border-color .2s,color .2s}.sns a:hover{transform:translateY(-2px);border-color:var(--brass);color:var(--brass)}.sns svg{width:20px;height:20px;fill:currentColor}
-.note{font-size:13.5px;margin-top:12px;color:rgba(239,231,216,.72)}
-
-/* 고정 버튼과 진행 표시 */
-#dock{position:fixed;z-index:29;right:var(--gutter-r);bottom:calc(18px + env(safe-area-inset-bottom,0px));transition:opacity .25s,transform .25s}
-#dock.off{opacity:0;transform:translateY(12px);pointer-events:none}
-#dock .cta{min-height:48px;box-shadow:0 8px 24px rgba(0,0,0,.4)}
-#dock .cta svg{width:18px;height:18px}
-#prog{position:fixed;z-index:29;left:var(--gutter-l);bottom:calc(30px + env(safe-area-inset-bottom,0px));width:min(26vw,190px);height:2px;background:rgba(239,231,216,.2);border-radius:2px}
-#prog i{display:block;height:100%;width:100%;transform:scaleX(0);transform-origin:left;background:var(--brass)}
-#hint{position:absolute;z-index:9;left:0;right:0;bottom:calc(70px + env(safe-area-inset-bottom,0px));text-align:center;font-size:13.5px;font-weight:500;color:rgba(239,231,216,.8);pointer-events:none}
-#trail{position:fixed;inset:0;z-index:25;pointer-events:none}
-
-/* 필름 뒤 */
-.after{position:relative;z-index:2;background:var(--night)}
-.block{max-width:1120px;margin:0 auto;padding-block:clamp(56px,9vw,120px);padding-left:var(--gutter-l);padding-right:var(--gutter-r)}
-.about{padding-top:max(104px,9vw);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,6vw,72px);align-items:start}
-.about h2{font-family:var(--display);font-size:clamp(34px,5vw,62px);font-weight:400;letter-spacing:-.01em;line-height:1.12}
-.about p{margin-top:16px;color:var(--muted);max-width:34em}
-.facts{display:grid;gap:0;font-size:15px}
-.facts div{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:12px;padding:14px 0;border-top:1px solid rgba(239,231,216,.14)}
-.facts div:last-child{border-bottom:1px solid rgba(239,231,216,.14)}
-.facts dt{color:var(--muted)}.facts dd{margin:0;font-weight:500}
-footer{border-top:1px solid rgba(239,231,216,.14);color:var(--muted);font-size:13px;line-height:1.85}
-footer .block{padding-block:30px 44px}
-footer strong{color:var(--bone)}
-
-/* 움직임 줄이기 / 스크립트 없음: 장면을 그냥 차례로 놓는다 */
-.static #film{height:auto}
-.static #stage{position:static;height:auto;overflow:visible;background:none}
-.static .scene{position:relative;inset:auto;height:100vh;height:100svh;visibility:visible}
-.static .cap{visibility:visible;opacity:1;pointer-events:auto}
-.static #tunnel,.static #lever,.static #hint,.static #prog,.static #tag,.static #flash,.static .burst,.static #rays,.static #mFlash,.static #mFx,.static .seq,.static .fx,.static #defFlash,.static #trail,.static #open,.static .fig.a,.static .fig.b{display:none}
-.static .fig.c{transform:none}
-.static .frame{inset:0;width:100%;height:100%}
-.static #capIn{display:none}
-
-@media (orientation:landscape){
-  #capMerge{top:8vh}
-  #capMerge h2,#capDef h2{font-size:clamp(36px,8vmin,72px)}
-  #capDef{top:calc(9vh + env(safe-area-inset-top,0px))}
-  #capDef p{font-size:clamp(14px,1.4vw,18px);margin-top:8px}
-}
-@media (max-width:760px){
-  .about{grid-template-columns:minmax(0,1fr)}
-  .c-top{top:calc(12vh + env(safe-area-inset-top,0px))}
-  #tag{bottom:calc(17% + env(safe-area-inset-bottom,0px));right:20px;width:auto}
-  #prog{width:22vw}
-  .top .chip{padding:7px 11px;font-size:12.5px}
-  #hint{bottom:calc(86px + env(safe-area-inset-bottom,0px))}
-  #formula{bottom:calc(86px + env(safe-area-inset-bottom,0px))}
-  .fig,.burst,#rays{top:60%}
-}
-</style>
-
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Song+Myung&display=swap&text=%EB%AC%B4%EB%A6%BC%EC%A7%80%EC%A1%B4%20%ED%82%A4%EC%9A%B0%EA%B8%B0%EA%B2%8C%EC%9E%84%ED%99%94%EB%A9%B4">
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-L4LXTBB3N2"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-L4LXTBB3N2');</script>
-</head><body><header class="top">
-  <a class="brand" href="#top" aria-label="OMIL LAB">OMIL <span>LAB</span></a>
-  <button class="chip nudge" id="snd" type="button" aria-pressed="false">소리 켜기</button>
-  <a class="chip" href="#about" id="skip">건너뛰기</a>
+<style>
+:root{
+  --paper:#f1f2ea;--paper-2:#e8e7dd;--ink:#16130f;--ink-2:#3b362f;--muted:#6f685d;--line:rgba(22,19,15,.14);
+  --seal:#b3261e;--seal-deep:#8e1c16;
+  --sans:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
+  --brush:"Song Myung","Nanum Myeongjo","Batang",serif;
+  --gl:max(16px,env(safe-area-inset-left,0px));--gr:max(16px,env(safe-area-inset-right,0px));
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{background:var(--paper);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.65 var(--sans);word-break:keep-all;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+img{display:block;max-width:100%;height:auto}
+h1,h2,h3,p{margin:0}
+:focus-visible{outline:2px solid var(--seal);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 var(--gr) 0 var(--gl)}
+
+/* 머리글 */
+.top{position:sticky;top:0;z-index:10;background:rgba(241,242,234,.88);backdrop-filter:saturate(1.2) blur(10px);-webkit-backdrop-filter:saturate(1.2) blur(10px);border-bottom:1px solid transparent;transition:border-color .2s}
+.top.scrolled{border-bottom-color:var(--line)}
+.top .wrap{display:flex;align-items:center;gap:20px;height:60px;padding-top:env(safe-area-inset-top,0px)}
+.brand{font-weight:800;letter-spacing:.16em;font-size:15px;text-decoration:none;margin-right:auto}
+.brand span{color:var(--seal)}
+.top nav{display:flex;gap:18px;font-size:14px;font-weight:600}
+.top nav a{text-decoration:none;color:var(--ink-2)}
+.top nav a:hover{color:var(--seal)}
+
+/* 첫 화면 */
+.hero{position:relative;overflow:hidden}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1fr;gap:4px;padding-bottom:40px}
+.art{order:-1;margin:0 calc(-1 * var(--gr)) 0 calc(-1 * var(--gl));aspect-ratio:4/3.3;overflow:hidden}
+.art img{width:100%;height:100%;object-fit:cover;object-position:50% 40%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent),linear-gradient(180deg,transparent,#000 12%,#000 86%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent),linear-gradient(180deg,transparent,#000 12%,#000 86%,transparent);mask-composite:intersect}
+.copy{display:flex;flex-direction:column;align-items:flex-start;gap:18px}
+.title-row{display:flex;align-items:center;gap:14px}
+.app-icon{width:64px;height:64px;border-radius:15px;box-shadow:0 0 0 1px var(--line),0 6px 18px rgba(22,19,15,.18);flex:none}
+.badge{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;letter-spacing:.04em;color:#fff;background:var(--seal);padding:4px 10px 4px 9px;border-radius:3px;box-shadow:inset 0 0 0 2px rgba(255,255,255,.22)}
+.badge i{width:6px;height:6px;border-radius:50%;background:#fff;animation:pulse 1.8s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.35}}
+h1{font-family:var(--brush);font-weight:400;font-size:clamp(40px,10vw,72px);line-height:1.05;letter-spacing:-.01em}
+.tagline{font-size:clamp(16px,2.2vw,19px);color:var(--ink-2);max-width:30em}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 20px 0 16px;border-radius:12px;text-decoration:none;font-weight:700;font-size:15px;transition:transform .12s,background-color .15s}
+.btn:active{transform:translateY(1px)}
+.btn svg{width:22px;height:22px;flex:none}
+.btn.play{background:var(--ink);color:#fff}
+.btn.play small{display:block;font-size:10.5px;font-weight:500;opacity:.75;line-height:1.1;letter-spacing:.02em}
+.btn.play b{display:block;font-size:17px;line-height:1.15;letter-spacing:-.005em}
+.btn.play:hover{background:#2b2620}
+.btn.discord{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.btn.discord:hover{background:rgba(22,19,15,.06)}
+.btn.discord svg{fill:#5865f2}
+
+/* 게임 화면 */
+.sec{padding:48px 0}
+.sec-h{display:flex;align-items:center;gap:10px;margin-bottom:20px}
+.sec-h h2{font-family:var(--brush);font-weight:400;font-size:28px;line-height:1.2}
+.sec-h::before{content:"";width:14px;height:14px;background:var(--seal);border-radius:2px;transform:rotate(45deg) scale(.8)}
+.shots{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px var(--gr) 16px var(--gl);margin:0 calc(-1 * var(--gr)) 0 calc(-1 * var(--gl));scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+.shots img{flex:none;width:min(44vw,210px);aspect-ratio:9/16;object-fit:cover;border-radius:14px;scroll-snap-align:start;background:var(--paper-2);box-shadow:0 0 0 1px var(--line),0 10px 24px rgba(22,19,15,.16)}
+
+/* 게임 목록 */
+.ink-rule{height:1px;background:linear-gradient(90deg,transparent,var(--line) 12%,var(--line) 88%,transparent)}
+.games{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr;gap:12px}
+.game{display:flex;align-items:center;gap:14px;padding:14px;border-radius:14px;background:rgba(255,255,255,.55);box-shadow:inset 0 0 0 1px var(--line)}
+.game img{width:56px;height:56px;border-radius:13px;flex:none;object-fit:cover;box-shadow:0 0 0 1px var(--line)}
+.game h3{font-size:17px;font-weight:700;line-height:1.3}
+.game p{font-size:13.5px;color:var(--muted)}
+.game .badge{font-size:11px;padding:2px 7px;margin-left:auto;flex:none}
+
+/* 바닥글 */
+.foot{padding:40px 0 calc(40px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);font-size:13px;color:var(--muted);line-height:1.8}
+.foot strong{color:var(--ink-2)}
+.foot a{color:var(--ink-2)}
+.sns{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 22px}
+.sns b{font-size:13px;font-weight:700;color:var(--muted);margin-right:4px;width:100%}
+.sns a{width:44px;height:44px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;box-shadow:inset 0 0 0 1.5px var(--line);color:var(--ink-2);transition:color .15s,box-shadow .15s}
+.sns a:hover{color:var(--seal);box-shadow:inset 0 0 0 1.5px var(--seal)}
+.sns svg{width:19px;height:19px;fill:currentColor}
+
+@media (min-width:720px){
+  .games{grid-template-columns:1fr 1fr}
+  .sns b{width:auto}
+}
+@media (min-width:900px){
+  .top .wrap{height:68px}
+  .hero .wrap{grid-template-columns:minmax(340px,.85fr) 1.15fr;align-items:center;gap:24px;padding-top:24px;padding-bottom:56px;min-height:min(78vh,640px)}
+  .art{order:0;margin:0 calc(-1 * var(--gr)) 0 -40px;aspect-ratio:auto;height:100%;max-height:600px}
+  .art img{object-position:42% 45%;}
+  .app-icon{width:76px;height:76px;border-radius:18px}
+  .sec{padding:64px 0}
+  .shots img{width:200px}
+}
+@media (prefers-reduced-motion:reduce){.badge i{animation:none}.btn{transition:none}}
+</style>
+</head>
+<body>
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="OMIL LAB">OMIL <span>LAB</span></a>
+    <nav aria-label="바로가기"><a href="#shots">게임 화면</a><a href="#games">게임</a></nav>
+  </div>
 </header>
 
-<main id="top">
-  <section id="film" aria-label="땡겨라! 병정단 소개">
-    <div id="stage">
-      <!-- 1. 상자 -->
-      <div class="scene" id="sBox" style="z-index:1">
-        <div class="frame" id="fBox">
-          <picture><source media="(orientation:portrait)" srcset="assets/box_t.jpg"><img src="assets/box_w.jpg" alt="어두운 작업대 위의 닫힌 나무 상자" fetchpriority="high"></picture>
-          <picture id="open" style="opacity:0"><source media="(orientation:portrait)" srcset="assets/open_t.jpg"><img src="assets/open_w.jpg" alt="뚜껑이 열리며 빛이 새어 나오는 상자"></picture>
-          <div id="lever"><img src="assets/lever.webp" alt="황동 레버"><button id="grip" type="button" aria-label="레버 당기기"></button></div>
+<main>
+  <section class="hero" aria-labelledby="murim-title">
+    <div class="wrap">
+      <div class="copy">
+        <span class="badge"><i aria-hidden="true"></i>오픈 베타</span>
+        <div class="title-row">
+          <img class="app-icon" src="assets/murim/icon.webp" width="76" height="76" alt="무림지존 키우기 앱 아이콘">
+          <h1 id="murim-title">무림지존 키우기</h1>
         </div>
-        <div class="shade" style="background:linear-gradient(180deg,rgba(10,8,7,.62) 0%,rgba(10,8,7,.08) 45%,rgba(10,8,7,.4) 100%)"></div>
-      </div>
-      <!-- 2. 태엽 -->
-      <div class="scene" id="tunnel" style="z-index:2" aria-hidden="true"><div class="ring"></div><div class="ring"></div><div class="ring"></div></div>
-      <!-- 3. 집결 -->
-      <div class="scene" id="sReg" style="z-index:3">
-        <div class="frame" id="fReg"><picture><source media="(orientation:portrait)" srcset="assets/reg_t.jpg"><img src="assets/reg_w.jpg" alt="초록 펠트 위에 줄지어 선 병정단이 위를 바라본다" loading="eager"></picture></div>
-        <div class="shade" style="background:linear-gradient(180deg,rgba(5,16,10,.78) 0%,rgba(5,16,10,.1) 46%,rgba(5,16,10,.12) 70%,rgba(5,16,10,.55) 100%)"></div>
-      </div>
-      <!-- 4. 조합 -->
-      <div class="scene" id="merge" style="z-index:4">
-        <div id="rays"></div>
-        <div class="burst"></div><div class="burst"></div><div class="burst"></div>
-        <div class="fig a" id="figA"><img src="assets/cut_spear.webp" alt="콕콕창병"></div>
-        <div class="fig b" id="figB"><img src="assets/cut_bow.webp" alt="딱활병"></div>
-        <div class="fig c" id="figC"><img src="assets/cut_gun.webp" alt="빨대콩총병"></div>
-        <canvas id="mFx" aria-hidden="true"></canvas>
-        <div id="mFlash"></div>
-        <p id="formula">콕콕창병 + 딱활병 = <b>빨대콩총병</b></p>
-      </div>
-      <!-- 5. 전선 -->
-      <div class="scene" id="sDef" style="z-index:5">
-        <div class="frame" id="fDef"><picture><source media="(orientation:portrait)" srcset="assets/def_t.jpg"><img src="assets/def_w.jpg" alt="두 병정단과 삐약단의 대포가 나무 벽 위에서 나란히 전선을 지킨다" loading="eager"></picture><canvas class="seq" id="seqDef" aria-hidden="true"></canvas><canvas class="fx" id="defFx" aria-hidden="true"></canvas></div>
-        <div class="shade" style="background:linear-gradient(180deg,rgba(6,10,22,.86) 0%,rgba(6,10,22,.25) 40%,rgba(6,10,22,.05) 100%)"></div>
-        <div id="defFlash"></div>
-        <div id="tag">신화 · 삐약단</div>
-      </div>
-      <!-- 6. 깃발 -->
-      <div class="scene" id="sEnd" style="z-index:6">
-        <div class="frame" id="fEnd"><picture><source media="(orientation:portrait)" srcset="assets/fin_t.jpg"><img src="assets/fin_w.jpg" alt="나무 요새 위에 깃발을 세우는 병정" loading="eager"></picture><canvas class="seq" id="seqEnd" aria-hidden="true"></canvas><canvas class="fx" id="endFx" aria-hidden="true"></canvas></div>
-        <div class="shade" style="background:linear-gradient(100deg,rgba(24,14,6,.82) 0%,rgba(24,14,6,.42) 46%,rgba(24,14,6,0) 72%)"></div>
-      </div>
-      <div id="flash"></div>
-
-      <div class="cap c-top lift" id="capIn" style="z-index:9">
-        <div class="eyebrow">땡겨라! 병정단</div>
-        <h1 class="big">레버를<br>당기세요</h1>
-        <p>상자 속 작은 병정들이 깨어납니다.</p>
-      </div>
-      <div class="cap c-mid lift" id="capTunnel" style="z-index:9"><h2><span>상자</span> <span>안으로</span></h2></div>
-      <div class="cap c-top lift" id="capReg" style="z-index:9"><h2>병정단, 집결</h2><p>레버를 당기면 병정이 모입니다.</p></div>
-      <div class="cap c-top c-center" id="capMerge" style="z-index:9"><h2>둘을 합치면,<br>새로운 병정</h2><p>창과 활을 합쳤더니, 빨대콩총이 나왔습니다.</p></div>
-      <div class="cap c-top lift" id="capDef" style="z-index:9"><h2>두 병정단,<br>하나의 전선</h2><p>친구와 나란히, 몰려오는 적을 막으세요.</p></div>
-      <div class="cap c-top lift" id="capEnd" style="z-index:9">
-        <h2>출정을<br>준비할 시간</h2>
-        <p>Google Play · App Store 출시 준비 중입니다.</p>
-        <div class="row">
-          <a class="cta main" href="mailto:contact@omillab.com?subject=%EB%95%A1%EA%B2%A8%EB%9D%BC%21%20%EB%B3%91%EC%A0%95%EB%8B%A8%20%ED%85%8C%EC%8A%A4%ED%84%B0%20%EC%8B%A0%EC%B2%AD&amp;body=%ED%85%8C%EC%8A%A4%ED%8A%B8%20%EC%B4%88%EB%8C%80%EC%9A%A9%20%EC%9D%B4%EB%A9%94%EC%9D%BC%28%EC%95%88%EB%93%9C%EB%A1%9C%EC%9D%B4%EB%93%9C%EB%8A%94%20Google%20Play%EC%97%90%20%EC%93%B0%EB%8A%94%20%EA%B5%AC%EA%B8%80%20%EA%B3%84%EC%A0%95%2C%20%EC%95%84%EC%9D%B4%ED%8F%B0%EC%9D%80%20Apple%20ID%29%3A%20%0A%ED%9C%B4%EB%8C%80%ED%8F%B0%28%EC%95%88%EB%93%9C%EB%A1%9C%EC%9D%B4%EB%93%9C%20/%20%EC%95%84%EC%9D%B4%ED%8F%B0%29%3A%20%0A%EA%B0%90%EC%82%AC%ED%95%A9%EB%8B%88%EB%8B%A4." data-tick data-ev="tester_apply">테스터 신청</a>
-          <a class="cta ghost" href="https://discord.gg/8qP2jhCAzu" target="_blank" rel="noopener" data-tick data-ev="discord_join">디스코드 참여</a>
-          <a class="cta ghost" href="mailto:contact@omillab.com?subject=%EB%95%A1%EA%B2%A8%EB%9D%BC!%20%EB%B3%91%EC%A0%95%EB%8B%A8%20%EC%B6%9C%EC%8B%9C%20%EC%86%8C%EC%8B%9D%20%EC%8B%A0%EC%B2%AD" data-tick>출시 소식 받기</a>
+        <p class="tagline">보기만 해도 시원한 검풍으로 적을 쓸어버린다. 한 손으로 즐기는 무협 방치형 RPG.</p>
+        <div class="cta">
+          <!-- TODO: Google Play 링크가 나오면 href를 바꾼다 (예: https://play.google.com/store/apps/details?id=...) -->
+          <a class="btn play" href="#" data-play data-ev="murim_play" aria-label="Google Play에서 다운로드">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#00d7fe" d="M3.6 1.8 13.4 12 3.6 22.2c-.4-.2-.6-.6-.6-1.1V2.9c0-.5.2-.9.6-1.1z"/><path fill="#ffce00" d="m16.8 8.6 3.6 2.1c1 .6 1 2 0 2.6l-3.6 2.1L13.4 12z"/><path fill="#ff3a44" d="M16.8 15.4 4.9 22.3c-.4.2-.9.2-1.3-.1L13.4 12z"/><path fill="#00f076" d="M3.6 1.8c.4-.3.9-.3 1.3-.1l11.9 6.9-3.4 3.4z"/></svg>
+            <span><small>다운로드하기</small><b>Google Play</b></span>
+          </a>
+          <a class="btn discord" href="https://discord.gg/8qP2jhCAzu" target="_blank" rel="noopener" data-ev="murim_discord">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.317 4.37a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.865-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.74 19.74 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.058a.082.082 0 0 0 .031.056 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.1 13.1 0 0 1-1.872-.892.077.077 0 0 1-.008-.128c.126-.094.252-.192.372-.291a.074.074 0 0 1 .078-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.099.246.198.373.292a.077.077 0 0 1-.006.127 12.3 12.3 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.84 19.84 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.095 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.095 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>
+            디스코드
+          </a>
         </div>
-        <p class="note">테스터 신청·출시 소식 받기는 메일이 열려요. 보내 주시면 테스트에 초대하고 출시 때 알려 드릴게요.</p>
       </div>
-      <div id="hint">레버를 아래로 당기거나, 스크롤하세요</div>
+      <div class="art">
+        <img src="assets/murim/hero.webp" width="1024" height="500" alt="검을 든 무사를 그린 수묵화와 붉은 武 낙관" fetchpriority="high">
+      </div>
     </div>
   </section>
 
-  <div class="after">
-    <section class="block about" id="about">
-      <div>
-        <h2>땡겨라! 병정단</h2>
-        <p>레버를 당겨 장난감 병정을 모으고, 서로 다른 병정을 합쳐 새 병정을 만들며, 친구와 함께 적을 막는 협동 디펜스 게임입니다.</p>
-        <div class="row">
-          <a class="cta main" href="mailto:contact@omillab.com?subject=%EB%95%A1%EA%B2%A8%EB%9D%BC%21%20%EB%B3%91%EC%A0%95%EB%8B%A8%20%ED%85%8C%EC%8A%A4%ED%84%B0%20%EC%8B%A0%EC%B2%AD&amp;body=%ED%85%8C%EC%8A%A4%ED%8A%B8%20%EC%B4%88%EB%8C%80%EC%9A%A9%20%EC%9D%B4%EB%A9%94%EC%9D%BC%28%EC%95%88%EB%93%9C%EB%A1%9C%EC%9D%B4%EB%93%9C%EB%8A%94%20Google%20Play%EC%97%90%20%EC%93%B0%EB%8A%94%20%EA%B5%AC%EA%B8%80%20%EA%B3%84%EC%A0%95%2C%20%EC%95%84%EC%9D%B4%ED%8F%B0%EC%9D%80%20Apple%20ID%29%3A%20%0A%ED%9C%B4%EB%8C%80%ED%8F%B0%28%EC%95%88%EB%93%9C%EB%A1%9C%EC%9D%B4%EB%93%9C%20/%20%EC%95%84%EC%9D%B4%ED%8F%B0%29%3A%20%0A%EA%B0%90%EC%82%AC%ED%95%A9%EB%8B%88%EB%8B%A4." data-tick data-ev="tester_apply">테스터 신청</a>
-          <a class="cta ghost" href="https://discord.gg/8qP2jhCAzu" target="_blank" rel="noopener" data-tick data-ev="discord_join">디스코드 참여</a>
-          <a class="cta ghost" href="mailto:contact@omillab.com?subject=%EB%95%A1%EA%B2%A8%EB%9D%BC!%20%EB%B3%91%EC%A0%95%EB%8B%A8%20%EC%B6%9C%EC%8B%9C%20%EC%86%8C%EC%8B%9D%20%EC%8B%A0%EC%B2%AD" data-tick>출시 소식 받기</a>
-        </div>
-        <div class="sns"><b>공식 채널</b><a href="https://www.youtube.com/@omillabgames" target="_blank" rel="noopener" aria-label="유튜브" title="유튜브" data-ev="sns_youtube"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a><a href="https://www.instagram.com/omillabgames/" target="_blank" rel="noopener" aria-label="인스타그램" title="인스타그램" data-ev="sns_instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></a><a href="https://www.tiktok.com/@omillabgames" target="_blank" rel="noopener" aria-label="틱톡" title="틱톡" data-ev="sns_tiktok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></a><a href="https://www.threads.com/@omillabgames" target="_blank" rel="noopener" aria-label="스레드" title="스레드" data-ev="sns_threads"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.186 24h-.007c-3.581-.024-6.334-1.205-8.184-3.509C2.35 18.44 1.5 15.586 1.472 12.01v-.017c.03-3.579.879-6.43 2.525-8.482C5.845 1.205 8.6.024 12.18 0h.014c2.746.02 5.043.725 6.826 2.098 1.677 1.29 2.858 3.13 3.509 5.467l-2.04.569c-1.104-3.96-3.898-5.984-8.304-6.015-2.91.022-5.11.936-6.54 2.717C4.307 6.504 3.616 8.914 3.589 12c.027 3.086.718 5.496 2.057 7.164 1.43 1.783 3.631 2.698 6.54 2.717 2.623-.02 4.358-.631 5.8-2.045 1.647-1.613 1.618-3.593 1.09-4.798-.31-.71-.873-1.3-1.634-1.75-.192 1.352-.622 2.446-1.284 3.272-.886 1.102-2.14 1.704-3.73 1.79-1.202.065-2.361-.218-3.259-.801-1.063-.689-1.685-1.74-1.752-2.964-.065-1.19.408-2.285 1.33-3.082.88-.76 2.119-1.207 3.583-1.291a13.853 13.853 0 0 1 3.02.142c-.126-.742-.375-1.332-.75-1.757-.513-.586-1.308-.883-2.359-.89h-.029c-.844 0-1.992.232-2.721 1.32L7.734 7.847c.98-1.454 2.568-2.256 4.478-2.256h.044c3.194.02 5.097 1.975 5.287 5.388.108.046.216.094.321.142 1.49.7 2.58 1.761 3.154 3.07.797 1.82.871 4.79-1.548 7.158-1.85 1.81-4.094 2.628-7.277 2.65Zm1.003-11.69c-.242 0-.487.007-.739.021-1.836.103-2.98.946-2.916 2.143.067 1.256 1.452 1.839 2.784 1.767 1.224-.065 2.818-.543 3.086-3.71a10.5 10.5 0 0 0-2.215-.221z"/></svg></a><a href="https://x.com/omillabgames" target="_blank" rel="noopener" aria-label="X" title="X" data-ev="sns_x"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg></a><a href="https://cafe.naver.com/f-e/cafes/31815719/menus/0" target="_blank" rel="noopener" aria-label="네이버 카페" title="네이버 카페" data-ev="sns_naver"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 3H4v10c0 2.21 1.79 4 4 4h6c2.21 0 4-1.79 4-4v-3h2c1.11 0 2-.89 2-2V5c0-1.11-.89-2-2-2zm0 5h-2V5h2v3zM4 19h16v2H4z"/></svg></a><a href="https://discord.gg/8qP2jhCAzu" target="_blank" rel="noopener" aria-label="디스코드" title="디스코드" data-ev="sns_discord"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg></a></div>
+  <section class="sec" id="shots" aria-labelledby="shots-h">
+    <div class="wrap">
+      <div class="sec-h"><h2 id="shots-h">게임 화면</h2></div>
+      <div class="shots" tabindex="0" aria-label="무림지존 키우기 게임 화면">
+        <img src="assets/murim/shot_01.webp" width="480" height="853" alt="게임 화면 1" loading="lazy" decoding="async">
+        <img src="assets/murim/shot_03.webp" width="480" height="853" alt="게임 화면 2" loading="lazy" decoding="async">
+        <img src="assets/murim/shot_04.webp" width="480" height="853" alt="게임 화면 3" loading="lazy" decoding="async">
+        <img src="assets/murim/shot_05.webp" width="480" height="853" alt="게임 화면 4" loading="lazy" decoding="async">
+        <img src="assets/murim/shot_02.webp" width="480" height="853" alt="게임 화면 5" loading="lazy" decoding="async">
+        <img src="assets/murim/shot_07.webp" width="480" height="853" alt="게임 화면 6" loading="lazy" decoding="async">
+        <img src="assets/murim/shot_08.webp" width="480" height="853" alt="게임 화면 7" loading="lazy" decoding="async">
       </div>
-      <dl class="facts">
-        <div><dt>장르</dt><dd>협동 디펜스</dd></div>
-        <div><dt>이용 방식</dt><dd>무료, 광고 제거 구독과 패키지 판매</dd></div>
-        <div><dt>출시</dt><dd>Google Play · App Store 준비 중</dd></div>
-        <div><dt>만든 곳</dt><dd>OMIL LAB, 작은 장난감 세계를 만드는 1인 스튜디오</dd></div>
-        <div><dt>문의</dt><dd>contact@omillab.com</dd></div>
-      </dl>
-    </section>
-  </div>
+    </div>
+  </section>
+
+  <div class="wrap"><div class="ink-rule"></div></div>
+
+  <section class="sec" id="games" aria-labelledby="games-h">
+    <div class="wrap">
+      <div class="sec-h"><h2 id="games-h">게임</h2></div>
+      <ul class="games">
+        <li class="game">
+          <img src="assets/murim/icon.webp" width="56" height="56" alt="" loading="lazy">
+          <div><h3>무림지존 키우기</h3><p>무협 방치형 RPG</p></div>
+          <span class="badge">오픈 베타</span>
+        </li>
+        <li class="game">
+          <img src="assets/games/ttaenggyeora.webp" width="56" height="56" alt="" loading="lazy">
+          <div><h3>땡겨라! 병정단</h3></div>
+        </li>
+      </ul>
+    </div>
+  </section>
 </main>
 
-<footer class="after">
-  <div class="block">
-    <div class="sns" style="margin:0 0 18px"><b>공식 채널</b><a href="https://www.youtube.com/@omillabgames" target="_blank" rel="noopener" aria-label="유튜브" title="유튜브" data-ev="sns_youtube"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a><a href="https://www.instagram.com/omillabgames/" target="_blank" rel="noopener" aria-label="인스타그램" title="인스타그램" data-ev="sns_instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></a><a href="https://www.tiktok.com/@omillabgames" target="_blank" rel="noopener" aria-label="틱톡" title="틱톡" data-ev="sns_tiktok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></a><a href="https://www.threads.com/@omillabgames" target="_blank" rel="noopener" aria-label="스레드" title="스레드" data-ev="sns_threads"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.186 24h-.007c-3.581-.024-6.334-1.205-8.184-3.509C2.35 18.44 1.5 15.586 1.472 12.01v-.017c.03-3.579.879-6.43 2.525-8.482C5.845 1.205 8.6.024 12.18 0h.014c2.746.02 5.043.725 6.826 2.098 1.677 1.29 2.858 3.13 3.509 5.467l-2.04.569c-1.104-3.96-3.898-5.984-8.304-6.015-2.91.022-5.11.936-6.54 2.717C4.307 6.504 3.616 8.914 3.589 12c.027 3.086.718 5.496 2.057 7.164 1.43 1.783 3.631 2.698 6.54 2.717 2.623-.02 4.358-.631 5.8-2.045 1.647-1.613 1.618-3.593 1.09-4.798-.31-.71-.873-1.3-1.634-1.75-.192 1.352-.622 2.446-1.284 3.272-.886 1.102-2.14 1.704-3.73 1.79-1.202.065-2.361-.218-3.259-.801-1.063-.689-1.685-1.74-1.752-2.964-.065-1.19.408-2.285 1.33-3.082.88-.76 2.119-1.207 3.583-1.291a13.853 13.853 0 0 1 3.02.142c-.126-.742-.375-1.332-.75-1.757-.513-.586-1.308-.883-2.359-.89h-.029c-.844 0-1.992.232-2.721 1.32L7.734 7.847c.98-1.454 2.568-2.256 4.478-2.256h.044c3.194.02 5.097 1.975 5.287 5.388.108.046.216.094.321.142 1.49.7 2.58 1.761 3.154 3.07.797 1.82.871 4.79-1.548 7.158-1.85 1.81-4.094 2.628-7.277 2.65Zm1.003-11.69c-.242 0-.487.007-.739.021-1.836.103-2.98.946-2.916 2.143.067 1.256 1.452 1.839 2.784 1.767 1.224-.065 2.818-.543 3.086-3.71a10.5 10.5 0 0 0-2.215-.221z"/></svg></a><a href="https://x.com/omillabgames" target="_blank" rel="noopener" aria-label="X" title="X" data-ev="sns_x"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg></a><a href="https://cafe.naver.com/f-e/cafes/31815719/menus/0" target="_blank" rel="noopener" aria-label="네이버 카페" title="네이버 카페" data-ev="sns_naver"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 3H4v10c0 2.21 1.79 4 4 4h6c2.21 0 4-1.79 4-4v-3h2c1.11 0 2-.89 2-2V5c0-1.11-.89-2-2-2zm0 5h-2V5h2v3zM4 19h16v2H4z"/></svg></a><a href="https://discord.gg/8qP2jhCAzu" target="_blank" rel="noopener" aria-label="디스코드" title="디스코드" data-ev="sns_discord"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg></a></div>
+<footer class="foot">
+  <div class="wrap">
+    <div class="sns"><b>공식 채널</b><a href="https://www.youtube.com/@omillabgames" target="_blank" rel="noopener" aria-label="유튜브" title="유튜브" data-ev="sns_youtube"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a><a href="https://www.instagram.com/omillabgames/" target="_blank" rel="noopener" aria-label="인스타그램" title="인스타그램" data-ev="sns_instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></a><a href="https://www.tiktok.com/@omillabgames" target="_blank" rel="noopener" aria-label="틱톡" title="틱톡" data-ev="sns_tiktok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></a><a href="https://www.threads.com/@omillabgames" target="_blank" rel="noopener" aria-label="스레드" title="스레드" data-ev="sns_threads"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.186 24h-.007c-3.581-.024-6.334-1.205-8.184-3.509C2.35 18.44 1.5 15.586 1.472 12.01v-.017c.03-3.579.879-6.43 2.525-8.482C5.845 1.205 8.6.024 12.18 0h.014c2.746.02 5.043.725 6.826 2.098 1.677 1.29 2.858 3.13 3.509 5.467l-2.04.569c-1.104-3.96-3.898-5.984-8.304-6.015-2.91.022-5.11.936-6.54 2.717C4.307 6.504 3.616 8.914 3.589 12c.027 3.086.718 5.496 2.057 7.164 1.43 1.783 3.631 2.698 6.54 2.717 2.623-.02 4.358-.631 5.8-2.045 1.647-1.613 1.618-3.593 1.09-4.798-.31-.71-.873-1.3-1.634-1.75-.192 1.352-.622 2.446-1.284 3.272-.886 1.102-2.14 1.704-3.73 1.79-1.202.065-2.361-.218-3.259-.801-1.063-.689-1.685-1.74-1.752-2.964-.065-1.19.408-2.285 1.33-3.082.88-.76 2.119-1.207 3.583-1.291a13.853 13.853 0 0 1 3.02.142c-.126-.742-.375-1.332-.75-1.757-.513-.586-1.308-.883-2.359-.89h-.029c-.844 0-1.992.232-2.721 1.32L7.734 7.847c.98-1.454 2.568-2.256 4.478-2.256h.044c3.194.02 5.097 1.975 5.287 5.388.108.046.216.094.321.142 1.49.7 2.58 1.761 3.154 3.07.797 1.82.871 4.79-1.548 7.158-1.85 1.81-4.094 2.628-7.277 2.65Zm1.003-11.69c-.242 0-.487.007-.739.021-1.836.103-2.98.946-2.916 2.143.067 1.256 1.452 1.839 2.784 1.767 1.224-.065 2.818-.543 3.086-3.71a10.5 10.5 0 0 0-2.215-.221z"/></svg></a><a href="https://x.com/omillabgames" target="_blank" rel="noopener" aria-label="X" title="X" data-ev="sns_x"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg></a><a href="https://cafe.naver.com/f-e/cafes/31815719/menus/0" target="_blank" rel="noopener" aria-label="네이버 카페" title="네이버 카페" data-ev="sns_naver"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 3H4v10c0 2.21 1.79 4 4 4h6c2.21 0 4-1.79 4-4v-3h2c1.11 0 2-.89 2-2V5c0-1.11-.89-2-2-2zm0 5h-2V5h2v3zM4 19h16v2H4z"/></svg></a><a href="https://discord.gg/8qP2jhCAzu" target="_blank" rel="noopener" aria-label="디스코드" title="디스코드" data-ev="sns_discord"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg></a></div>
     <strong>OMIL LAB은 유유(UU)의 게임 브랜드입니다.</strong><br>
     상호: 유유(UU) · 대표: 정종환 · 사업자등록번호: 494-33-01105<br>
     주소: 전남광주통합특별시 동구 천변우로 361-15, 817호<br>
-    이메일: contact@omillab.com · <a href="privacy.html">개인정보처리방침</a> · <a href="terms.html">이용약관</a><br>
+    이메일: <a href="mailto:contact@omillab.com">contact@omillab.com</a> · <a href="privacy.html">개인정보처리방침</a> · <a href="terms.html">이용약관</a><br>
     © 2026 OMIL LAB
   </div>
 </footer>
 
-<div id="prog" aria-hidden="true"><i></i></div>
-<div id="dock"><a class="cta main" href="mailto:contact@omillab.com?subject=%EB%95%A1%EA%B2%A8%EB%9D%BC!%20%EB%B3%91%EC%A0%95%EB%8B%A8%20%EC%B6%9C%EC%8B%9C%20%EC%86%8C%EC%8B%9D%20%EC%8B%A0%EC%B2%AD" data-tick><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="7"/><path d="M12 8v4l3 2"/></svg>출시 소식 받기</a></div>
-<canvas id="trail" aria-hidden="true"></canvas>
-
 <script>
-(() => {
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const $ = (s) => document.querySelector(s);
-  if (reduce) { document.documentElement.classList.add('static'); $('#dock').classList.add('off'); return; }
-
-  const film = $('#film'), stage = $('#stage');
-  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
-  const seg = (p, a, b) => clamp((p - a) / (b - a));
-  const inOut = (t) => t * t * (3 - 2 * t);
-  const easeIn = (t) => t * t * t;
-  const easeOut = (t) => 1 - Math.pow(1 - t, 3);
-  const back = (t) => { const c = 1.9; return 1 + (c + 1) * Math.pow(t - 1, 3) + c * Math.pow(t - 1, 2); };
-  const vis = (el, on) => { el.style.visibility = on ? 'visible' : 'hidden'; };
-
-  // 장면 틀: 그림 비율을 지키며 화면을 덮는다. 레버 위치가 그림 기준이라 틀로 맞춘다.
-  const frames = [...document.querySelectorAll('.frame')];
-  const fBox = $('#fBox');
-  function layout() {
-    const w = stage.clientWidth, h = stage.clientHeight, portrait = matchMedia('(orientation:portrait)').matches;
-    const a = portrait ? 9 / 16 : 16 / 9;
-    const fw = Math.max(w, h * a), fh = fw / a;
-    frames.forEach((f) => { f.style.width = fw + 'px'; f.style.height = fh + 'px'; f.style.left = (w - fw) / 2 + 'px'; f.style.top = (h - fh) / 2 + 'px'; });
-    fBox.style.setProperty('--sx', (portrait ? .712 : .662) * 100 + '%');
-    fBox.style.setProperty('--sy', (portrait ? .71 : .645) * 100 + '%');
-    fBox.style.setProperty('--lh', fh * (portrait ? .36 : .52) + 'px');
-    // 세로 화면에서는 상자가 아래쪽에 있어 그림을 그대로 둔다
-    fBox.style.transformOrigin = portrait ? '60% 62%' : '52% 50%';
-  }
-  layout(); addEventListener('resize', layout);
-
-  // 스크롤 위치 → 진행도
-  let target = 0, cur = 0, auto = null;
-  const range = () => film.offsetHeight - stage.clientHeight;
-  // 스크롤 양 → 필름 진행도. 합체 · 전선 · 깃발에 스크롤을 더 내준다.
-  const KNOTS = [[0, 0], [.3633, .545], [.5633, .745], [.8467, .9], [1, 1]];
-  const warp = (v, a, b) => { for (let i = 1; i < KNOTS.length; i++) if (v <= KNOTS[i][a]) { const s = KNOTS[i - 1], e = KNOTS[i]; return s[b] + (e[b] - s[b]) * (v - s[a]) / (e[a] - s[a]); } return 1; };
-  const readScroll = () => { target = warp(clamp((scrollY - film.offsetTop) / range()), 0, 1); };
-  const chrome = () => { const end = film.offsetTop + range(); $('#prog').style.opacity = scrollY > end ? 0 : 1; $('#dock').classList.toggle('off', target > .95 || scrollY > end); document.documentElement.classList.toggle('past', scrollY > end); };
-  addEventListener('scroll', () => { readScroll(); chrome(); }, { passive: true });
-  const scrollToP = (p) => scrollTo(0, film.offsetTop + warp(p, 1, 0) * range());
-
-  // 레버: 끌면 스크롤을 움직인다. 눌렀다 놓으면 끝까지 당겨진다.
-  const LEVER_END = 0.12;
-  const grip = $('#grip');
-  let drag = null;
-  grip.addEventListener('pointerdown', (e) => { e.preventDefault(); grip.setPointerCapture(e.pointerId); drag = { y: e.clientY, p: target, moved: 0 }; auto = null; audio.wake(); });
-  grip.addEventListener('pointermove', (e) => { if (!drag) return; const dy = e.clientY - drag.y; drag.moved = Math.max(drag.moved, Math.abs(dy)); scrollToP(clamp(drag.p + (dy / (stage.clientHeight * .32)) * LEVER_END, 0, LEVER_END)); });
-  const endDrag = () => { if (!drag) return; const pulled = target / LEVER_END; const tap = drag.moved < 8; drag = null; auto = (tap || pulled > .55) ? 0.2 : 0; };
-  grip.addEventListener('pointerup', endDrag); grip.addEventListener('pointercancel', endDrag);
-  grip.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); auto = 0.2; } });
-  addEventListener('wheel', () => { auto = null; }, { passive: true });
-  addEventListener('touchmove', () => { if (!drag) auto = null; }, { passive: true });
-
-  // 전선 장면의 타격 시점과 위치. 영상에서 동작이 나오는 때에 맞췄고, 좌표는 그림 기준 비율이다.
-  const SHOT = {
-    w: { fire: .858, mx: .4, my: .47,
-      cues: [[.7555, 'drum'], [.758, 'sword'], [.7615, 'felt'], [.81, 'shield'], [.8135, 'felt'], [.821, 'shield'], [.825, 'bow'], [.8295, 'felt'], [.832, 'wand'], [.858, 'cannon'], [.866, 'scatter']],
-      fx: [{ k: 'ring', x: .2, y: .49, at: .7555 }, { k: 'slash', x: .29, y: .44, at: .758 }, { k: 'puff', x: .37, y: .82, at: .7615, d: .016 }, { k: 'spark', x: .77, y: .47, at: .81 }, { k: 'puff', x: .63, y: .8, at: .8135, d: .016 }, { k: 'spark', x: .77, y: .47, at: .821 }, { k: 'arrow', x: .6, y: .45, tx: .52, ty: .84, at: .825, d: .006 }, { k: 'puff', x: .52, y: .84, at: .8295, d: .016 }, { k: 'spark', x: .82, y: .44, at: .832 }] },
-    t: { fire: .858, mx: .41, my: .48,
-      cues: [[.7625, 'sword'], [.766, 'felt'], [.787, 'bow'], [.792, 'felt'], [.806, 'wand'], [.81, 'felt'], [.825, 'drum'], [.829, 'felt'], [.858, 'cannon'], [.866, 'scatter']],
-      fx: [{ k: 'slash', x: .1, y: .49, at: .7625 }, { k: 'puff', x: .2, y: .76, at: .766, d: .016 }, { k: 'arrow', x: .25, y: .5, tx: .5, ty: .74, at: .787, d: .006 }, { k: 'puff', x: .5, y: .74, at: .792, d: .016 }, { k: 'spark', x: .67, y: .49, at: .806 }, { k: 'puff', x: .75, y: .74, at: .81, d: .016 }, { k: 'ring', x: .87, y: .52, at: .825 }, { k: 'puff', x: .85, y: .74, at: .829, d: .016 }] },
-  };
-  const PLANT_AT = .965, PLANT = { w: { x: .765, y: .47 }, t: { x: .517, y: .69 } };
-
-  // 소리: ElevenLabs로 만든 효과음. 기본은 끔이고, 켤 때 처음 받는다.
-  const audio = (() => {
-    const GAIN = { lever: .32, box: .6, whoosh: .5, rumble: .28, charge: .5, impact: .9, crack: .6, sword: .45, bow: .42, drum: .42, shield: .42, wand: .3, felt: .38, cannon: .62, scatter: .42, flag: .7 };
-    let ctx = null, on = false, master = null; const buf = {}, lastAt = {};
-    const load = (n) => fetch(`assets/sfx/${n}.mp3`).then((r) => r.arrayBuffer()).then((a) => new Promise((ok, no) => ctx.decodeAudioData(a, ok, no))).then((b) => { buf[n] = b; }).catch(() => {});
-    return {
-      wake() { if (on && ctx && ctx.state === 'suspended') ctx.resume(); },
-      toggle() {
-        on = !on;
-        if (on && !ctx) {
-          const AC = window.AudioContext || window.webkitAudioContext;
-          if (AC) { ctx = new AC(); master = ctx.createDynamicsCompressor(); master.threshold.value = -8; master.ratio.value = 6; master.connect(ctx.destination); Object.keys(GAIN).forEach(load); } else on = false;
-        }
-        if (ctx && ctx.state === 'suspended') ctx.resume();
-        return on;
-      },
-      play(n) {
-        if (!on || !ctx || !buf[n]) return;
-        const t = performance.now(); if (t - (lastAt[n] || 0) < 90) return; lastAt[n] = t;
-        const s = ctx.createBufferSource(), g = ctx.createGain(); s.buffer = buf[n]; g.gain.value = GAIN[n]; s.connect(g).connect(master); s.start();
-      },
-      tick() { this.play('lever'); },
-    };
-  })();
-  const sndBtn = $('#snd');
-  sndBtn.addEventListener('click', () => { const on = audio.toggle(); sndBtn.textContent = on ? '소리 켬' : '소리 켜기'; sndBtn.setAttribute('aria-pressed', on); sndBtn.classList.remove('nudge'); });
-
-  // 스크롤이 앞으로 지나갈 때 한 번씩 울리는 소리. 숫자는 필름 진행도.
-  const CUES = [[.135, 'box'], [.2, 'rumble'], [.225, 'whoosh'], [.6, 'charge'], [.652, 'impact'], [.652, 'crack'], [.668, 'scatter'], [PLANT_AT, 'flag']];
-  let cueP = 0;
-  function runCues(p) { if (p > cueP) for (const [at, n] of [...CUES, ...SHOT[matchMedia('(orientation:portrait)').matches ? 't' : 'w'].cues]) if (cueP < at && at <= p) audio.play(n); cueP = p; }
-
-  // 커서 궤적: 황동 가루. 마우스가 있는 환경에서만.
-  const trail = $('#trail'), tc = trail.getContext('2d'), fine = matchMedia('(pointer:fine)').matches;
-  let parts = [], trailOn = false;
-  const sizeTrail = () => { trail.width = innerWidth; trail.height = innerHeight; };
-  sizeTrail(); addEventListener('resize', sizeTrail);
-  if (fine) addEventListener('pointermove', (e) => { for (let i = 0; i < 2; i++) parts.push({ x: e.clientX, y: e.clientY, vx: (Math.random() - .5) * 1.2, vy: Math.random() * .9 + .2, a: 1, r: Math.random() * 1.8 + .7 }); if (parts.length > 90) parts.splice(0, parts.length - 90); trailOn = true; }, { passive: true });
-  function drawTrail() {
-    if (!trailOn) return;
-    tc.clearRect(0, 0, trail.width, trail.height);
-    parts = parts.filter((q) => (q.a -= .028) > 0);
-    for (const q of parts) { q.x += q.vx; q.y += q.vy; tc.globalAlpha = q.a * .85; tc.fillStyle = '#d6a64f'; tc.beginPath(); tc.arc(q.x, q.y, q.r, 0, 6.3); tc.fill(); }
-    if (!parts.length) { trailOn = false; tc.clearRect(0, 0, trail.width, trail.height); }
-  }
-
-  // 마우스에 살짝 반응
-  let mx = 0, my = 0, smx = 0, smy = 0;
-  if (fine) addEventListener('pointermove', (e) => { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; }, { passive: true });
-
-  const el = { sBox: $('#sBox'), open: $('#open'), lever: $('#lever'), tunnel: $('#tunnel'), rings: [...document.querySelectorAll('.ring')], flash: $('#flash'), sReg: $('#sReg'), fReg: $('#fReg'), merge: $('#merge'), figA: $('#figA'), figB: $('#figB'), figC: $('#figC'), bursts: [...document.querySelectorAll('.burst')], rays: $('#rays'), mFlash: $('#mFlash'), mFx: $('#mFx'), formula: $('#formula'), sDef: $('#sDef'), fDef: $('#fDef'), defFx: $('#defFx'), defFlash: $('#defFlash'), tag: $('#tag'), sEnd: $('#sEnd'), fEnd: $('#fEnd'), endFx: $('#endFx'), hint: $('#hint'), prog: $('#prog i'), dock: $('#dock'), capEnd: $('#capEnd'), tw: [...document.querySelectorAll('#capTunnel span')] };
-  // 문구: [나타남 시작, 다 나타남, 사라짐 시작, 다 사라짐]
-  const caps = [['#capIn', -1, -.5, .085, .125], ['#capTunnel', .235, .265, .335, .385], ['#capReg', .435, .465, .525, .55], ['#capMerge', .585, .61, .695, .715], ['#capDef', .745, .77, .856, .874], ['#capEnd', .968, .985, 2, 3]].map(([s, a, b, c, d]) => ({ n: $(s), a, b, c, d }));
-
-  // 움직이는 장면: 영상에서 뽑은 그림을 스크롤로 넘긴다. 받은 그림끼리 겹쳐 그려 프레임 사이를 잇는다.
-  const portraitNow = () => matchMedia('(orientation:portrait)').matches;
-  function makeSeq(canvas, name, count) {
-    const c = canvas.getContext('2d'); let imgs = [], ori = null, drawn = -1;
-    const start = () => {
-      const o = portraitNow() ? 't' : 'w'; if (o === ori) return; ori = o; drawn = -1;
-      imgs = Array.from({ length: count }, () => null);
-      let next = 0; const pump = () => { if (next >= count) return; const i = next++, im = new Image(); im.decoding = 'async'; im.onload = () => { imgs[i] = im; drawn = -1; pump(); }; im.onerror = pump; im.src = `assets/seq/${name}_${o}/${String(i + 1).padStart(3, '0')}.webp`; };
-      for (let k = 0; k < 6; k++) pump();
-    };
-    return {
-      start,
-      draw(f) {
-        const v = clamp(f, 0, 1) * (count - 1), i = Math.floor(v), key = Math.round(v * 8);
-        if (key === drawn || !imgs.length) return;
-        let a = i; while (a >= 0 && !imgs[a]) a--; if (a < 0) return;
-        const im = imgs[a]; if (canvas.width !== im.naturalWidth) { canvas.width = im.naturalWidth; canvas.height = im.naturalHeight; }
-        c.globalAlpha = 1; c.drawImage(im, 0, 0, canvas.width, canvas.height);
-        const n = imgs[i + 1]; if (a === i && n && v > i) { c.globalAlpha = v - i; c.drawImage(n, 0, 0, canvas.width, canvas.height); c.globalAlpha = 1; }
-        drawn = key;
-      },
-    };
-  }
-  const seqDef = makeSeq($('#seqDef'), 'def', 90), seqEnd = makeSeq($('#seqEnd'), 'end', 45);
-  const fitFx = (cv) => { const w = cv.clientWidth, h = cv.clientHeight, d = Math.min(devicePixelRatio || 1, 1.5); if (cv.width !== Math.round(w * d)) { cv.width = Math.round(w * d); cv.height = Math.round(h * d); } const g = cv.getContext('2d'); g.setTransform(d, 0, 0, d, 0, 0); g.clearRect(0, 0, w, h); return { g, w, h }; };
-  // 값이 진행도로만 정해지게 난수를 미리 뽑아 둔다. 그래야 앞뒤로 스크롤해도 같은 그림이 나온다.
-  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-  const CHIPS = Array.from({ length: 110 }, () => ({ a: rnd() * 6.283, v: .25 + rnd() * .95, s: 3 + rnd() * 11, r: rnd() * 12, c: ['#d6a64f', '#9b7230', '#8a5a33', '#c98f4e', '#6b4526'][Math.floor(rnd() * 5)], ar: .16 + rnd() * .3 }));
-  const PUFFS = Array.from({ length: 16 }, () => ({ a: rnd() * 6.283, v: .2 + rnd() * .8, s: .5 + rnd() * .9, g: 150 + Math.floor(rnd() * 60) }));
-  const DUST = Array.from({ length: 34 }, () => ({ a: -Math.PI * rnd(), v: .3 + rnd() * .7, s: 1 + rnd() * 3 }));
-
-  let lastAngle = 0, lastP = -1;
-  function render(p) {
-    // 1. 상자와 레버
-    const pull = inOut(seg(p, .012, LEVER_END));
-    const angle = 14 - pull * 94;
-    el.lever.style.transform = `rotate(${angle}deg)`;
-    if (Math.abs(angle - lastAngle) > 7) { audio.tick(); lastAngle = angle; }
-    document.documentElement.classList.toggle('pulled', pull > .98);
-    const openT = inOut(seg(p, LEVER_END - .012, .15));
-    el.open.style.opacity = openT;
-    const dive = easeIn(seg(p, .155, .285));
-    const wide = innerWidth > innerHeight; const heroK = wide ? 1 - seg(p, .13, .24) : 0; const hx = heroK * innerWidth * .07; const hy = heroK * innerHeight * .05;
-    fBox.style.transform = `translate(${hx - smx * 12}px,${hy - smy * 8}px) scale(${1.02 + heroK * .15 + seg(p, 0, .15) * .05 + dive * 9})`;
-    el.lever.style.opacity = 1 - seg(p, .17, .21);
-    el.sBox.style.opacity = 1 - seg(p, .25, .29);
-    vis(el.sBox, p < .295);
-    el.hint.style.opacity = 1 - seg(p, .005, .05);
-
-    // 2. 태엽 공간으로 빨려 들어감: 같은 고리를 세 겹 키워 끝없이 들어가는 느낌을 낸다.
-    const tt = seg(p, .225, .41);
-    vis(el.tunnel, p > .225 && p < .425);
-    el.tunnel.style.opacity = inOut(seg(p, .225, .27));
-    if (p > .225 && p < .425) el.rings.forEach((r, i) => {
-      const ph = (tt * 2.1 + i / 3) % 1;
-      const sc = .3 * Math.pow(9, ph);
-      const al = Math.min(1, ph * 4) * (1 - seg(ph, .72, 1));
-      r.style.transform = `rotate(${(i % 2 ? -1 : 1) * tt * 150 + i * 40}deg) scale(${sc})`;
-      r.style.opacity = al;
-    });
-    const spread = easeIn(seg(p, .325, .385));
-    if (el.tw[0]) { el.tw[0].style.transform = `translateX(${-spread * 34}vw)`; el.tw[1].style.transform = `translateX(${spread * 34}vw)`; }
-    const fl = seg(p, .39, .42) * (1 - seg(p, .42, .46));
-    el.flash.style.opacity = fl;
-
-    // 3. 집결
-    vis(el.sReg, p > .405 && p < .59);
-    if (p > .405 && p < .59) { el.fReg.style.transform = `translate(${-smx * 18}px,${-smy * 12}px) scale(${1.32 - inOut(seg(p, .415, .56)) * .3})`; }
-
-    // 4. 조합
-    const rev = inOut(seg(p, .545, .59));
-    vis(el.merge, p > .545 && p < .745);
-    if (p > .545 && p < .745) {
-      el.merge.style.clipPath = `circle(${rev * 130}vmax at 50% 64%)`;
-      // 뒤로 물러나 떨다가, 가속해 부딪힌다.
-      const HIT = .652, hit = p >= HIT;
-      const wind = inOut(seg(p, .6, .628)), dash = easeIn(seg(p, .628, HIT));
-      const reach = Math.min(innerWidth * .34, innerHeight * .34);
-      const off = reach * (1 + wind * .16) * (1 - dash);
-      const trem = Math.sin(p * 2600) * wind * (1 - dash) * 5;
-      const lean = (wind * 9 - dash * 22);
-      el.figA.style.transform = `translate(${-off - 6 + trem}px,${-trem * .4}px) scale(${.88 - wind * .03 + dash * .1},${.88 + wind * .03 - dash * .05}) rotate(${-lean}deg)`;
-      el.figB.style.transform = `translate(${off + 6 - trem}px,${trem * .4}px) scale(${.88 - wind * .03 + dash * .1},${.88 + wind * .03 - dash * .05}) rotate(${lean}deg)`;
-      el.figA.style.opacity = el.figB.style.opacity = hit ? 0 : 1;
-
-      // 충돌: 섬광 → 충격파 세 겹 → 빛살 → 파편, 새 병정은 찌그러졌다 튀어 오른다.
-      const t = seg(p, HIT, .735), pop = seg(p, HIT, .69), decay = Math.exp(-t * 7);
-      el.figC.style.opacity = hit ? 1 : 0;
-      const wob = hit ? Math.cos(pop * 15) * Math.exp(-pop * 4.2) : 0;
-      el.figC.style.transform = `translateY(${(1 - easeOut(pop)) * 6}%) scale(${(.55 + back(pop) * .45) * (1 + wob * .3)},${(.55 + back(pop) * .45) * (1 - wob * .3)})`;
-      el.mFlash.style.opacity = hit ? Math.pow(1 - seg(p, HIT, .676), 2) : 0;
-      el.bursts.forEach((b, i) => { const k = seg(p, HIT + i * .006, HIT + .05 + i * .012); b.style.opacity = k > 0 && k < 1 ? (1 - k) * .95 : 0; b.style.transform = `scale(${.12 + easeOut(k) * (1.5 + i * .45)})`; });
-      el.rays.style.opacity = hit ? (1 - seg(p, HIT + .012, .722)) * .95 : 0;
-      el.rays.style.transform = `rotate(${t * 70}deg) scale(${.5 + easeOut(t) * .8})`;
-      const quake = hit ? decay : 0;
-      el.merge.style.transform = `translate(${Math.sin(p * 1900) * quake * Math.min(22, innerWidth * .04)}px,${Math.cos(p * 2300) * quake * 15}px) scale(${1 + quake * .12})`;
-      const { g, w, h } = fitFx(el.mFx);
-      if (hit && t < 1) {
-        const cx = w / 2, cy = h * (innerWidth <= 760 ? .6 : .64), R = Math.max(w, h) * .8;
-        for (const c of CHIPS) {
-          const e = easeOut(t), x = cx + Math.cos(c.a) * c.v * R * e, y = cy + Math.sin(c.a) * c.v * R * e + t * t * R * .5;
-          g.save(); g.translate(x, y); g.rotate(c.r + t * 14); g.globalAlpha = 1 - t * t; g.fillStyle = c.c; g.fillRect(-c.s / 2, -c.s * c.ar / 2, c.s, c.s * c.ar); g.restore();
-        }
-      }
-      el.formula.style.opacity = seg(p, .68, .7);
-    }
-
-    // 5. 전선: 왼쪽 부대, 오른쪽 부대 차례로 공격하고 대포가 끝을 낸다.
-    const up = inOut(seg(p, .715, .75));
-    vis(el.sDef, p > .715 && p < .925);
-    if (p > .6 && p < .925) seqDef.start();
-    if (p > .715 && p < .925) {
-      const part = (a, b, from, to) => from + seg(p, a, b) * (to - from);
-      const f = p < .795 ? part(.75, .795, 0, 1 / 3) : p < .84 ? part(.795, .84, 1 / 3, 2 / 3) : part(.84, .885, 2 / 3, 1);
-      seqDef.draw(f);
-      const S = SHOT[portraitNow() ? 't' : 'w'];
-      const k = seg(p, S.fire, S.fire + .03), blast = p >= S.fire ? Math.exp(-k * 5) : 0;
-      const shake = blast * Math.sin(p * 2400) * 16;
-      el.sDef.style.transform = `translateY(${(1 - up) * 100}%)`;
-      const wide2 = innerWidth > innerHeight;
-      el.fDef.style.transform = `translate(${-smx * 10 + shake}px,${(wide2 ? innerHeight * .06 : 0) - smy * 6 + shake * .6}px) scale(${(wide2 ? 1.12 : 1) + blast * .035})`;
-      el.tag.style.opacity = seg(p, .8, .82) * (1 - seg(p, .875, .89));
-      el.defFlash.style.opacity = blast * .75;
-      const { g, w, h } = fitFx(el.defFx);
-      for (const a of S.fx) {
-        const q = seg(p, a.at, a.at + (a.d || .012)); if (q <= 0 || q >= 1) continue;
-        const x = a.x * w, y = a.y * h, u = Math.min(w, h);
-        g.save(); g.globalAlpha = 1 - q; g.lineCap = 'round';
-        if (a.k === 'slash') { g.strokeStyle = '#fff3d0'; g.lineWidth = u * .012 * (1 - q) + 1; g.beginPath(); g.arc(x, y, u * .07, -2.6 + q * 1.2, -1.2 + q * 2.4); g.stroke(); }
-        if (a.k === 'ring') { g.strokeStyle = '#ffe3a6'; g.lineWidth = u * .006 * (1 - q) + 1; g.beginPath(); g.ellipse(x, y, u * .08 * q + 4, u * .05 * q + 3, 0, 0, 6.3); g.stroke(); }
-        if (a.k === 'arrow') { const X = x + (a.tx * w - x) * q, Y = y + (a.ty * h - y) * q, sc = 1 + q * 3; g.globalAlpha = 1; g.strokeStyle = '#e9c98a'; g.lineWidth = 1.5 * sc; g.beginPath(); g.moveTo(X - (a.tx * w - x) * .05, Y - (a.ty * h - y) * .05); g.lineTo(X, Y); g.stroke(); }
-        if (a.k === 'spark') { g.fillStyle = '#ffd97a'; for (let i = 0; i < 7; i++) { const an = i * .9, r = u * .07 * easeOut(q); g.beginPath(); g.arc(x + Math.cos(an) * r, y + Math.sin(an) * r, u * .004 * (1 - q) + .6, 0, 6.3); g.fill(); } }
-        if (a.k === 'puff') { for (let i = 0; i < 9; i++) { const an = i * .7 + a.x * 9, r = u * .09 * easeOut(q); g.fillStyle = ['#d6a64f', '#a93a2c', '#6f8a4e', '#7a6aa8'][i % 4]; g.beginPath(); g.arc(x + Math.cos(an) * r, y + Math.sin(an) * r + q * q * u * .05, u * .005 * (1 - q) + 1, 0, 6.3); g.fill(); } }
-        g.restore();
-      }
-      // 발사 연기
-      const sm = seg(p, S.fire + .002, S.fire + .05);
-      if (sm > 0 && sm < 1) { const mx = S.mx * w, my = S.my * h, u = Math.min(w, h); for (const c of PUFFS) { const r = u * c.v * .22 * easeOut(sm); g.globalAlpha = (1 - sm) * .34; g.fillStyle = `rgb(${c.g},${c.g - 6},${c.g - 14})`; g.beginPath(); g.arc(mx + Math.cos(c.a) * r, my + Math.sin(c.a) * r * .7 - sm * u * .06, u * c.s * .07 * (.4 + sm), 0, 6.3); g.fill(); } g.globalAlpha = 1; }
-    }
-
-    // 6. 깃발: 스크롤하면 병정이 깃대를 내려 꽂는다.
-    const fin = inOut(seg(p, .885, .925));
-    vis(el.sEnd, p > .885);
-    if (p > .75) seqEnd.start();
-    if (p > .885) {
-      el.sEnd.style.opacity = fin;
-      seqEnd.draw(seg(p, .915, .985));
-      const P = PLANT[portraitNow() ? 't' : 'w'];
-      const q = seg(p, PLANT_AT, PLANT_AT + .022), jolt = p >= PLANT_AT ? Math.exp(-q * 6) : 0;
-      el.fEnd.style.transform = `translate(${-smx * 8 + Math.sin(p * 2600) * jolt * 9}px,${-smy * 5 + jolt * 8}px)`;
-      const { g, w, h } = fitFx(el.endFx);
-      if (q > 0 && q < 1) { const x = P.x * w, y = P.y * h, u = Math.min(w, h); g.fillStyle = '#e8cfa0'; for (const d of DUST) { const r = u * d.v * .13 * easeOut(q); g.globalAlpha = (1 - q) * .85; g.beginPath(); g.arc(x + Math.cos(d.a) * r, y + Math.sin(d.a) * r * .7 + q * q * u * .03, d.s, 0, 6.3); g.fill(); } g.globalAlpha = 1; }
-    }
-    runCues(p);
-
-    // 문구
-    for (const c of caps) {
-      const o = seg(p, c.a, c.b) * (1 - seg(p, c.c, c.d));
-      c.n.style.opacity = o; vis(c.n, o > .001);
-      c.n.style.transform = `translateY(${(1 - seg(p, c.a, c.b)) * 26 - seg(p, c.c, c.d) * 22}px)` + (c.n.id === 'capTunnel' ? ' translateY(-50%)' : '');
-    }
-    el.capEnd.classList.toggle('live', p > .975);
-    document.documentElement.classList.toggle('on-light', p > .57 && p < .735);
-    el.prog.style.transform = `scaleX(${p})`;
-      }
-
-  function loop() {
-    if (auto !== null) {
-      const d = auto - target;
-      if (Math.abs(d) < .0015) { scrollToP(auto); auto = null; } else scrollToP(target + d * .05 + Math.sign(d) * .0008);
-    }
-    smx += (mx - smx) * .06; smy += (my - smy) * .06;
-    cur += (target - cur) * .12;
-    if (Math.abs(target - cur) < .00015) cur = target;
-    if (cur !== lastP || Math.abs(mx - smx) > .001 || Math.abs(my - smy) > .001) { render(cur); lastP = cur; }
-    drawTrail();
-    requestAnimationFrame(loop);
-  }
-  readScroll(); chrome(); cur = target; render(cur); requestAnimationFrame(loop);
+(function(){
+  var top=document.querySelector('.top');
+  var on=function(){top.classList.toggle('scrolled',window.scrollY>4)};
+  on();window.addEventListener('scroll',on,{passive:true});
+  document.querySelectorAll('[data-play]').forEach(function(a){
+    if(a.getAttribute('href')==='#'){a.addEventListener('click',function(e){e.preventDefault()})}
+  });
+  document.querySelectorAll('[data-ev]').forEach(function(a){
+    a.addEventListener('click',function(){if(window.gtag)gtag('event',a.dataset.ev)})
+  });
 })();
 </script>
-<script>document.querySelectorAll('[data-ev]').forEach(function(a){a.addEventListener('click',function(){if(window.gtag)gtag('event',a.dataset.ev);});});</script>
-</body></html>
+</body>
+</html>
