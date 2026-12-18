@@ -69,11 +69,17 @@ button{font:inherit;color:inherit}
 .mark .wmw{display:block}
 .mark .wmw img{width:100%;height:auto}
 .mark .seal-big{position:absolute;right:-13%;bottom:2%;width:10.5%;height:auto;transform:rotate(-4deg)}
-.worlds{list-style:none;margin:0 auto;padding:0 var(--gr) 0 var(--gl);width:100%;max-width:1240px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(12px,1.6vw,22px);height:clamp(190px,27vh,290px);overflow:visible}
-.worlds li{position:relative}
-.worlds a{position:absolute;left:0;right:0;top:0;display:block;aspect-ratio:4/5;padding:6px;border-radius:30px;background:#fbf8f0;box-shadow:0 0 0 1px var(--line),0 24px 44px -26px rgba(22,19,15,.5);transition:transform .6s var(--spring),box-shadow .4s}
-.worlds a:hover,.worlds a:focus-visible{transform:translateY(-18px);box-shadow:0 0 0 1px var(--line),0 34px 54px -26px rgba(22,19,15,.55)}
-.worlds img{width:100%;height:100%;object-fit:cover;border-radius:24px;background:var(--c,#ddd)}
+/* 게임 카드: 각 게임 타이틀 그림을 16:10 그대로(잘림 없이). 데스크톱은 스크롤을 내리면 줄이 천천히 옆으로 흐른다 */
+.strip{position:relative;width:100%;overflow:hidden;padding:18px 0 clamp(28px,5vh,52px)}
+.worlds{list-style:none;margin:0;display:flex;gap:clamp(14px,1.6vw,22px);width:max-content;padding:0 max(var(--gr),calc((100vw - 1240px) / 2 + 20px)) 0 max(var(--gl),calc((100vw - 1240px) / 2 + 20px));transform:translateX(var(--pan,0px));will-change:transform}
+.worlds li{flex:none;width:clamp(280px,27vw,420px)}
+.worlds a{display:block;text-decoration:none;color:var(--ink)}
+.worlds .card{display:block;aspect-ratio:16/10;padding:6px;border-radius:26px;background:#fbf8f0;box-shadow:0 0 0 1px var(--line),0 24px 44px -26px rgba(22,19,15,.5);transition:transform .6s var(--spring),box-shadow .4s}
+.worlds a:hover .card,.worlds a:focus-visible .card{transform:translateY(-10px);box-shadow:0 0 0 1px var(--line),0 34px 54px -26px rgba(22,19,15,.55)}
+.worlds img{width:100%;height:100%;object-fit:cover;border-radius:20px;background:var(--c,#ddd)}
+.worlds b{display:flex;align-items:center;gap:8px;margin:12px 4px 0;font-size:15px;font-weight:800;letter-spacing:-.01em}
+.worlds b i{font-style:normal;font-size:12px;font-weight:700;color:var(--muted)}
+.still .strip{overflow-x:auto}
 /* 등장: 붓으로 쓰듯 왼쪽부터 → 낙관이 찍히고 → 카드가 차례로 솟는다 */
 .js:not(.still) .mark .wmw{clip-path:inset(-10% 100% -10% 0);animation:brush 1.15s .15s cubic-bezier(.6,0,.25,1) forwards}
 @keyframes brush{to{clip-path:inset(-10% -2% -10% 0)}}
@@ -157,7 +163,7 @@ button{font:inherit;color:inherit}
 .row.reel{--glow:rgba(150,40,50,.35);--gl-x:70%}
 .row.ttg .fr>*,.row.reel .fr>*,.row.yut .fr>*{--sc:1.03;--pk:.3}
 /* 로비·타이틀 화면은 위쪽 로고가 잘리지 않게 위를 기준으로 맞추고, 로고를 가리는 표시는 숨긴다 */
-.row.reel .fr>*{object-position:50% 0}
+.row.reel .fr>img,.row.ttg .fr>img{object-position:50% 0}
 .row.reel .live{display:none}
 .row.reel .chip.st{color:#1e1820}
 /* 세계 5: 모루 윷놀이 — 캐러멜 나무판과 한지 */
@@ -270,12 +276,13 @@ button{font:inherit;color:inherit}
   .hero{min-height:0}
   .hero .mid{padding:56px var(--gr) 40px var(--gl)}
   .mark{width:min(80vw,560px);margin:0 8% 0 0}
-  .worlds{display:flex;height:auto;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding:6px var(--gr) 30px var(--gl);scrollbar-width:none}
-  .worlds::-webkit-scrollbar{display:none}
-  .worlds li{flex:0 0 40%;scroll-snap-align:start}
-  .worlds a{position:relative;border-radius:24px;padding:5px}
-  .worlds img{border-radius:19px}
-  .worlds a:hover,.worlds a:focus-visible{transform:none}
+  .strip{overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:10px 0 30px}
+  .strip::-webkit-scrollbar{display:none}
+  .worlds{transform:none;gap:12px;padding:0 var(--gr) 0 var(--gl)}
+  .worlds li{width:74vw;scroll-snap-align:center}
+  .worlds .card{border-radius:22px;padding:5px}
+  .worlds img{border-radius:17px}
+  .worlds a:hover .card,.worlds a:focus-visible .card{transform:none}
   .games-h{padding-top:48px}
 }
 @media (max-width:560px){
@@ -328,13 +335,15 @@ button{font:inherit;color:inherit}
     <div class="mid">
       <h1 class="mark" id="hero-h"><span class="wmw"><img src="assets/brand/wm_black_1600.webp" width="1600" height="363" alt="OMIL LAB 오밀랩" fetchpriority="high"></span><img class="seal-big" src="assets/brand/seal_omil.webp" width="176" height="176" alt=""></h1>
     </div>
-    <ul class="worlds" aria-label="게임 바로가기">
-      <li style="--i:0"><a href="#g-murim" aria-label="무림지존 키우기" title="무림지존 키우기"><img src="assets/v2/ink_md.webp" width="760" height="760" alt="" style="--c:#efe8d6;object-position:50% 25%"></a></li>
-      <li style="--i:1"><a href="#g-sz" aria-label="스왑잽 런" title="스왑잽 런"><img src="assets/v2/sz_key_wide.webp" width="1200" height="780" alt="" style="--c:#2b9fdc;object-position:100% 45%"></a></li>
-      <li style="--i:2"><a href="#g-ttg" aria-label="땡겨라! 병정단" title="땡겨라! 병정단"><img src="assets/v2/ttg_mythic_poster.webp" width="960" height="600" alt="" style="--c:#1b4630;object-position:40% 50%"></a></li>
-      <li style="--i:3"><a href="#g-reel" aria-label="데드맨즈 릴" title="데드맨즈 릴"><img src="assets/v2/dr_lobby_poster.webp" width="960" height="600" alt="" style="--c:#1e1820;object-position:50% 30%"></a></li>
-      <li style="--i:4"><a href="#g-yut" aria-label="모루 윷놀이" title="모루 윷놀이"><img src="assets/v2/yut_card.webp" width="480" height="600" alt="" style="--c:#f4ead3"></a></li>
+    <div class="strip" id="strip">
+    <ul class="worlds" id="worlds" aria-label="게임 바로가기">
+      <li style="--i:0"><a href="#g-murim"><span class="card"><img src="assets/murim/hero.webp" width="1024" height="500" alt="" style="--c:#efe8d6;object-position:22% 50%"></span><b>무림지존 키우기 <i>오픈 베타</i></b></a></li>
+      <li style="--i:1"><a href="#g-sz"><span class="card"><img src="assets/v2/sz_key_wide.webp" width="1200" height="780" alt="" style="--c:#2b9fdc"></span><b>스왑잽 런 <i>개발 중</i></b></a></li>
+      <li style="--i:2"><a href="#g-ttg"><span class="card"><img src="assets/v2/ttg_title.webp" width="960" height="600" alt="" style="--c:#8fd0f0"></span><b>땡겨라! 병정단 <i>개발 중</i></b></a></li>
+      <li style="--i:3"><a href="#g-reel"><span class="card"><img src="assets/v2/dr_lobby_poster.webp" width="960" height="600" alt="" style="--c:#1e1820"></span><b>데드맨즈 릴 <i>개발 중</i></b></a></li>
+      <li style="--i:4"><a href="#g-yut"><span class="card"><img src="assets/v2/yut_title.webp" width="1200" height="750" alt="" style="--c:#f4ead3"></span><b>모루 윷놀이 <i>개발 중</i></b></a></li>
     </ul>
+    </div>
   </section>
 
   <section id="games" aria-labelledby="games-h">
@@ -384,7 +393,7 @@ button{font:inherit;color:inherit}
         <!-- 03 땡겨라! 병정단: 초록 펠트 -->
         <li id="g-ttg" class="row ttg pre" data-p="mobile" data-tint="#e9f0ea">
           <div class="deco"></div>
-          <div class="art"><div class="fr"><img src="assets/v2/ttg_mythic_poster.webp" width="960" height="600" alt="땡겨라! 병정단 실제 플레이: 신화 병정들이 기술로 몰려오는 적을 쓸어버리는 장면" loading="lazy"><video muted loop playsinline preload="none" data-src="assets/v2/ttg_mythic.mp4"></video></div><span class="live">PLAY</span></div>
+          <div class="art"><div class="fr"><img src="assets/v2/ttg_title.webp" width="960" height="600" alt="땡겨라! 병정단 타이틀: 나무 제목판 아래로 뛰어오르는 병정들" loading="lazy"><video muted loop playsinline preload="none" data-src="assets/v2/ttg_mythic.mp4" aria-label="땡겨라! 병정단 실제 플레이: 신화 병정들이 기술로 적을 쓸어버리는 장면"></video></div><span class="live">PLAY</span></div>
           <div class="info">
             <span class="seal-no" aria-hidden="true">03</span>
             <div class="t" style="--k:1"><img src="assets/v2/ttg_icon.webp" width="60" height="60" alt="" loading="lazy"><h3>땡겨라! 병정단</h3></div>
@@ -396,7 +405,7 @@ button{font:inherit;color:inherit}
         <!-- 04 데드맨즈 릴: 깊은 바다 (그림 자리) -->
         <li id="g-reel" class="row reel flip pre" data-p="steam" data-tint="#e6eeee">
           <div class="deco"></div>
-          <div class="art"><div class="fr"><img src="assets/v2/dr_lobby_poster.webp" width="960" height="600" alt="데드맨즈 릴 첫 화면: 도박장 계단 앞에 선 세 영웅" loading="lazy"><video muted loop playsinline preload="none" data-src="assets/v2/dr_lobby.mp4"></video></div><span class="live">LOBBY</span></div>
+          <div class="art"><div class="fr"><img src="assets/v2/dr_lobby_poster.webp" width="960" height="600" alt="데드맨즈 릴 타이틀: 도박장 계단 앞에 선 세 영웅" loading="lazy"><video muted loop playsinline preload="none" data-src="assets/v2/dr_hideout.mp4" aria-label="데드맨즈 릴 은신처 화면"></video></div><span class="live">LOBBY</span></div>
           <div class="info">
             <span class="seal-no" aria-hidden="true">04</span>
             <div class="t" style="--k:1"><img src="assets/v2/dr_icon.webp" width="60" height="60" alt="" loading="lazy"><h3>데드맨즈 릴</h3></div>
@@ -553,6 +562,13 @@ button{font:inherit;color:inherit}
     r.addEventListener("pointermove",function(e){var b=r.getBoundingClientRect(),x=(e.clientX-b.left)/b.width,y=(e.clientY-b.top)/b.height;r.classList.add("hov");r.style.setProperty("--ry",((x-.5)*2.4).toFixed(2)+"deg");r.style.setProperty("--rx",((.5-y)*2).toFixed(2)+"deg");r.style.setProperty("--gx",(x*100)+"%");r.style.setProperty("--gy",(y*100)+"%")});
     r.addEventListener("pointerleave",function(){r.classList.remove("hov");r.style.setProperty("--rx","0deg");r.style.setProperty("--ry","0deg")});
   });
+  // 첫 화면 카드 줄: 아래로 내리는 만큼 옆으로 (첫 화면 높이의 55% 안에 끝까지)
+  var strip=$('#strip'),wl=$('#worlds');
+  if(strip&&!still){var panT=false;
+    function pan(){panT=false;if(innerWidth<761){wl.style.setProperty('--pan','0px');return}
+      var over=Math.max(0,wl.scrollWidth-strip.clientWidth),k=Math.min(1,Math.max(0,scrollY/(innerHeight*.55)));
+      wl.style.setProperty('--pan',(-over*(1-Math.pow(1-k,2))).toFixed(1)+'px')}
+    addEventListener('scroll',function(){if(!panT){panT=true;requestAnimationFrame(pan)}},{passive:true});addEventListener('resize',pan);pan()}
   window.__capPath=function(){var r=rows[0].getBoundingClientRect();return[[r.left+r.width*.2,r.top+r.height*.3],[r.left+r.width*.6,r.top+r.height*.6]]};
 })();
 
