@@ -252,6 +252,8 @@ button{font:inherit;color:inherit}
 .legal details{width:100%;font-size:13px;color:var(--muted);font-weight:400}
 .legal summary{cursor:pointer;width:max-content}
 
+/* Google Play 주소가 아직 없으면(#) 단추를 숨긴다. 주소를 넣으면 저절로 보인다 */
+[data-play][href="#"]{display:none!important}
 /* 커서 먹 자국 */
 #trail{position:fixed;inset:0;z-index:60;pointer-events:none}
 
