@@ -62,27 +62,28 @@ button{font:inherit;color:inherit}
 .top nav a::after{content:"";position:absolute;left:10px;right:10px;bottom:3px;height:6px;background:var(--seal);opacity:.85;border-radius:3px;transform:scaleX(0) skewX(-12deg);transform-origin:left;transition:transform .35s var(--ease);clip-path:polygon(0 40%,100% 0,98% 70%,2% 100%)}
 .top nav a:hover::after{transform:scaleX(1) skewX(-12deg)}
 
-/* 첫 화면: 굵은 제목 + 붓 밑줄 + 낙관 */
-.intro{position:relative;padding:60px 0 40px;overflow:hidden}
-.intro .wrap{display:grid;gap:26px;align-items:end;position:relative}
-.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:800;letter-spacing:.18em;color:var(--seal)}
-.eyebrow::before{content:"";width:28px;height:3px;background:var(--seal);border-radius:2px}
-.intro h1{font-family:var(--disp);font-weight:400;font-size:clamp(46px,8.4vw,116px);line-height:1;letter-spacing:-.01em;margin-top:16px}
-.intro h1 .ln{display:block;overflow:hidden;padding:.04em 0 .1em;margin-bottom:-.1em}
-.intro h1 .ln>span{display:inline-block;position:relative}
-.intro h1 em{font-style:normal;color:var(--seal);position:relative;white-space:nowrap}
-.stroke{position:absolute;left:-2%;right:-2%;bottom:-.12em;height:.32em;width:104%;overflow:visible;pointer-events:none}
-.stroke path{fill:none;stroke:var(--ink);stroke-width:10;stroke-linecap:round;stroke-dasharray:1000;stroke-dashoffset:0}
-.js:not(.still) .intro .ln>span{transform:translateY(110%) rotate(3deg);transform-origin:0 100%;animation:lineUp 1.1s var(--ease) forwards}
-.js:not(.still) .intro .ln:nth-child(2)>span{animation-delay:.12s}
-.js:not(.still) .intro .stroke path{stroke-dashoffset:1000;animation:draw 1.1s .75s var(--ease) forwards}
-@keyframes lineUp{to{transform:none}}
-@keyframes draw{to{stroke-dashoffset:0}}
-.stamp{position:absolute;right:var(--gr);top:-6px;width:clamp(84px,11vw,136px);aspect-ratio:1;background:var(--seal);color:var(--hanji);border-radius:10px;display:grid;place-items:center;text-align:center;font-family:var(--disp);font-size:clamp(17px,2.2vw,26px);line-height:1.05;transform:rotate(8deg);box-shadow:inset 0 0 0 5px var(--seal),inset 0 0 0 7px rgba(244,239,227,.85)}
-.js:not(.still) .stamp{animation:stampIn .7s 1.2s var(--spring) both}
-@keyframes stampIn{from{transform:rotate(-10deg) scale(1.8);opacity:0}to{transform:rotate(8deg) scale(1);opacity:1}}
-.lead-row{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;justify-content:space-between}
-.lead{font-size:clamp(17px,1.8vw,20px);color:var(--ink-2);font-weight:600}
+/* 첫 화면 (목표 그림 A): 한지 위에 붓글씨 이름과 OM/IL 낙관, 아래에서 다섯 게임 세계 카드가 솟는다. 문구 없이 조용하게 */
+.hero{position:relative;min-height:calc(100vh - 66px);min-height:calc(100svh - 66px);display:grid;grid-template-rows:1fr auto;overflow:hidden}
+.hero .mid{display:grid;place-items:center;padding:clamp(40px,8vh,96px) var(--gr) clamp(36px,6vh,72px) var(--gl)}
+.mark{position:relative;width:min(60vw,760px);margin:0 6% 0 0}
+.mark .wmw{display:block}
+.mark .wmw img{width:100%;height:auto}
+.mark .seal-big{position:absolute;right:-13%;bottom:2%;width:10.5%;height:auto;transform:rotate(-4deg)}
+.worlds{list-style:none;margin:0 auto;padding:0 var(--gr) 0 var(--gl);width:100%;max-width:1240px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(12px,1.6vw,22px);height:clamp(190px,27vh,290px);overflow:visible}
+.worlds li{position:relative}
+.worlds a{position:absolute;left:0;right:0;top:0;display:block;aspect-ratio:4/5;padding:6px;border-radius:30px;background:#fbf8f0;box-shadow:0 0 0 1px var(--line),0 24px 44px -26px rgba(22,19,15,.5);transition:transform .6s var(--spring),box-shadow .4s}
+.worlds a:hover,.worlds a:focus-visible{transform:translateY(-18px);box-shadow:0 0 0 1px var(--line),0 34px 54px -26px rgba(22,19,15,.55)}
+.worlds img{width:100%;height:100%;object-fit:cover;border-radius:24px;background:var(--c,#ddd)}
+/* 등장: 붓으로 쓰듯 왼쪽부터 → 낙관이 찍히고 → 카드가 차례로 솟는다 */
+.js:not(.still) .mark .wmw{clip-path:inset(-10% 100% -10% 0);animation:brush 1.15s .15s cubic-bezier(.6,0,.25,1) forwards}
+@keyframes brush{to{clip-path:inset(-10% -2% -10% 0)}}
+.js:not(.still) .mark .seal-big{opacity:0;animation:slam .5s 1.2s cubic-bezier(.2,1.5,.4,1) forwards}
+@keyframes slam{0%{opacity:0;transform:rotate(-18deg) scale(2.2)}60%{opacity:1}100%{opacity:1;transform:rotate(-4deg) scale(1)}}
+.js:not(.still) .worlds li{opacity:0;transform:translateY(80px);animation:rise 1s var(--ease) forwards;animation-delay:calc(1.35s + var(--i,0) * 90ms)}
+@keyframes rise{to{opacity:1;transform:none}}
+.games-h{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:flex-end;justify-content:space-between;padding-top:72px;margin-bottom:16px}
+.games-h h2{font-family:var(--disp);font-weight:400;font-size:clamp(40px,5.6vw,72px);line-height:1}
+.games-h h2 small{display:block;font-family:var(--sans);font-size:13px;font-weight:800;letter-spacing:.18em;color:var(--seal);margin-bottom:10px}
 .filters{display:flex;gap:6px;flex-wrap:wrap}
 .filters button{font-size:14px;font-weight:800;min-height:44px;padding:0 18px;border-radius:999px;border:0;background:transparent;box-shadow:inset 0 0 0 2px var(--ink);color:var(--ink);cursor:pointer;transition:background .25s,color .25s,transform .3s var(--spring)}
 .filters button:hover{transform:translateY(-3px) rotate(-2deg)}
@@ -156,8 +157,8 @@ button{font:inherit;color:inherit}
 .row.reel{--glow:rgba(150,40,50,.35);--gl-x:70%}
 .row.ttg .fr>*,.row.reel .fr>*,.row.yut .fr>*{--sc:1.03;--pk:.3}
 /* 로비·타이틀 화면은 위쪽 로고가 잘리지 않게 위를 기준으로 맞추고, 로고를 가리는 표시는 숨긴다 */
-.row.reel .fr>*,.row.yut .fr>*{object-position:50% 0}
-.row.reel .live,.row.yut .live{display:none}
+.row.reel .fr>*{object-position:50% 0}
+.row.reel .live{display:none}
 .row.reel .chip.st{color:#1e1820}
 /* 세계 5: 모루 윷놀이 — 캐러멜 나무판과 한지 */
 .row.yut{--w1:#a3561f;--w2:#de9e55;--wt:#2a1406;--wa:#fff3dc}
@@ -265,12 +266,22 @@ button{font:inherit;color:inherit}
 .js:not(.still) .rv{opacity:0;transform:translateY(40px);transition:opacity .9s var(--ease),transform 1.1s var(--ease);transition-delay:calc(var(--i,0) * 100ms)}
 .js .rv.in{opacity:1;transform:none}
 
+@media (max-width:760px){
+  .hero{min-height:0}
+  .hero .mid{padding:56px var(--gr) 40px var(--gl)}
+  .mark{width:min(80vw,560px);margin:0 8% 0 0}
+  .worlds{display:flex;height:auto;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding:6px var(--gr) 30px var(--gl);scrollbar-width:none}
+  .worlds::-webkit-scrollbar{display:none}
+  .worlds li{flex:0 0 40%;scroll-snap-align:start}
+  .worlds a{position:relative;border-radius:24px;padding:5px}
+  .worlds img{border-radius:19px}
+  .worlds a:hover,.worlds a:focus-visible{transform:none}
+  .games-h{padding-top:48px}
+}
 @media (max-width:560px){
   .top nav a{padding:8px 7px;font-size:13px}
   .top nav a.opt{display:none}
   .wm{height:24px}
-  .intro{padding-top:34px}
-  .stamp{top:-14px;width:72px;font-size:14px}
   .row .info{padding:6px 20px 26px}
   .row h3{font-size:34px}
   .row.murim .phone{width:26%;right:6%;bottom:-6%}
@@ -296,7 +307,6 @@ button{font:inherit;color:inherit}
   .row.flip .art{order:2}
   .row.flip .info{padding:36px 18px 36px 44px}
   .row.flip{--cx:80%}
-  .intro .wrap{gap:34px}
 }
 @media (prefers-reduced-motion:reduce){
   .chip.beta::before,.seal i,.row .live::before{animation:none}
@@ -314,29 +324,29 @@ button{font:inherit;color:inherit}
 </header>
 
 <main>
-  <section class="intro" aria-labelledby="hero-h">
+  <section class="hero" id="hero" aria-labelledby="hero-h">
+    <div class="mid">
+      <h1 class="mark" id="hero-h"><span class="wmw"><img src="assets/brand/wm_black_1600.webp" width="1600" height="363" alt="OMIL LAB 오밀랩" fetchpriority="high"></span><img class="seal-big" src="assets/brand/seal_omil.webp" width="176" height="176" alt=""></h1>
+    </div>
+    <ul class="worlds" aria-label="게임 바로가기">
+      <li style="--i:0"><a href="#g-murim" aria-label="무림지존 키우기" title="무림지존 키우기"><img src="assets/v2/ink_md.webp" width="760" height="760" alt="" style="--c:#efe8d6;object-position:50% 25%"></a></li>
+      <li style="--i:1"><a href="#g-sz" aria-label="스왑잽 런" title="스왑잽 런"><img src="assets/v2/sz_key_wide.webp" width="1200" height="780" alt="" style="--c:#2b9fdc;object-position:100% 45%"></a></li>
+      <li style="--i:2"><a href="#g-ttg" aria-label="땡겨라! 병정단" title="땡겨라! 병정단"><img src="assets/v2/ttg_mythic_poster.webp" width="960" height="600" alt="" style="--c:#1b4630;object-position:40% 50%"></a></li>
+      <li style="--i:3"><a href="#g-reel" aria-label="데드맨즈 릴" title="데드맨즈 릴"><img src="assets/v2/dr_lobby_poster.webp" width="960" height="600" alt="" style="--c:#1e1820;object-position:50% 30%"></a></li>
+      <li style="--i:4"><a href="#g-yut" aria-label="모루 윷놀이" title="모루 윷놀이"><img src="assets/v2/yut_card.webp" width="480" height="600" alt="" style="--c:#f4ead3"></a></li>
+    </ul>
+  </section>
+
+  <section id="games" aria-labelledby="games-h">
     <div class="wrap">
-      <!-- TODO-GEMINI: 낙관 속 새 문구 -->
-      <div class="stamp" aria-hidden="true">오밀<br>조밀</div>
-      <div>
-        <p class="eyebrow">OMIL LAB · 오밀랩</p>
-        <!-- TODO-GEMINI: 새 문구 (스튜디오 한 줄 소개) -->
-        <h1 id="hero-h"><span class="ln"><span>오밀조밀,</span></span><span class="ln"><span>재미를 빚는 <em>게임 연구실<svg class="stroke" viewBox="0 0 600 40" preserveAspectRatio="none" aria-hidden="true"><path d="M6 26 C 120 12, 260 30, 380 18 S 560 14, 594 22" style="stroke:var(--seal)"/></svg></em></span></span></h1>
-      </div>
-      <div class="lead-row">
-        <!-- TODO-GEMINI: 새 문구 -->
-        <p class="lead">모바일과 스팀에서 만나는 오밀랩의 게임들.</p>
+      <div class="games-h">
+        <h2 id="games-h"><small>GAMES</small>게임</h2>
         <div class="filters" role="group" aria-label="플랫폼으로 거르기">
           <button type="button" data-f="all" aria-pressed="true">전체<span>5</span></button>
           <button type="button" data-f="mobile" aria-pressed="false">모바일<span>3</span></button>
           <button type="button" data-f="steam" aria-pressed="false">스팀<span>2</span></button>
         </div>
       </div>
-    </div>
-  </section>
-
-  <section id="games" aria-label="게임">
-    <div class="wrap">
       <svg class="brushline" viewBox="0 0 1200 18" preserveAspectRatio="none" aria-hidden="true"><path d="M2 10 C 200 4, 420 14, 640 8 S 1000 6, 1198 11" stroke="currentColor" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M300 13 C 500 10, 700 15, 900 12" stroke="currentColor" stroke-width="2" fill="none" opacity=".5"/></svg>
       <ul class="rows" style="margin-top:28px">
         <!-- 01 무림지존: 수묵 무협 스타일은 이 줄 안에서만 -->
@@ -399,7 +409,7 @@ button{font:inherit;color:inherit}
         <!-- 05 모루 윷놀이: 감빛 놀이판 (그림 자리) -->
         <li id="g-yut" class="row yut pre" data-p="steam" data-tint="#f8eadb">
           <div class="deco"></div>
-          <div class="art"><div class="fr"><img src="assets/v2/yut_title_poster.webp" width="960" height="600" alt="모루 윷놀이 타이틀 화면" loading="lazy"><video muted loop playsinline preload="none" data-src="assets/v2/yut_title.mp4"></video></div><span class="live">TITLE</span></div>
+          <div class="art"><div class="fr"><img src="assets/v2/yut_title.webp" width="1200" height="750" alt="모루 윷놀이 타이틀: 나무 윷판과 말 사이의 「모루윷」 글자" loading="lazy"></div></div>
           <div class="info">
             <span class="seal-no" aria-hidden="true">05</span>
             <div class="t" style="--k:1"><img src="assets/v2/yut_icon.webp" width="60" height="60" alt="" loading="lazy"><h3>모루 윷놀이</h3></div>
